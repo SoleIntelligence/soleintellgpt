@@ -344,3 +344,53 @@ then scaled. 26 KB.
   horizontal overflow, no failed requests.
 - As before, `.claude/serve.py` could not read the Desktop folder, so checks ran against a
   temporary copy served from outside it.
+
+## Your Week in the Literature — AI Tutorials centerpiece (2026-11-30)
+
+### New page
+
+`weekly-literature-update.html`, "Your Week in the Literature" (weekly AI-assisted PubMed scan),
+supplied by Peter with its cover `Sole Intelligence Images/weekly-literature-update.png` (1368x1812).
+Catalogued under `ai-tutorials` with kicker "Featured Guide", date `2026-11-30` and `featured: true`.
+Added to `infographics.js`, `assets/thumbnails/manifest.js`, and the no-JavaScript fallback grid in
+`index.html` (AI Tutorials `data-card-index` renumbered, count 9 -> 10). Catalog total is now 54.
+
+Fixes in the page itself:
+
+- The header wordmark linked to `#top` and nothing on the page returned to the site; it now goes to
+  `index.html`.
+- Added canonical, `og:*` (site name, url, title, description, image + dimensions) and
+  `twitter:card` / `twitter:image`, using absolute `https://soleintell.com/` URLs.
+
+### Centerpiece treatment
+
+- New optional catalog field `featured`. `script.js` sorts featured entries first in their section
+  and adds `.is-featured` to the card.
+- `.resource-card.is-featured` spans the full grid row: image left (1.35fr), copy right (1fr) with a
+  larger headline; stacks to one column below 900px.
+- A section with a featured card shows 7 cards by default instead of 6, so the grid under the
+  centerpiece stays in complete rows of three.
+- The "AI Tutorials" pathway panel in the Explore section now uses this guide's thumbnail
+  (previously Board Study).
+
+### Thumbnail
+
+`assets/thumbnails/weekly-literature-update.webp` is 1200x750 (1.6:1, sized up for retina since this
+card is full-width). Source is a cleaner 1186x1878 screen capture of the cover that Peter supplied
+(the committed PNG is a grainy video frame with grey side bars). Cropped full-width to the headline
+block (y 130-930), near-black (<22) crushed to pure black, centred on a 1280x800 black canvas so the
+headline has breathing room, Lanczos-resized, WebP quality 92. 34 KB. Made with Pillow (sips and
+ffmpeg here cannot write WebP). The capture itself is not stored in the repo; only the thumbnail is.
+
+### Cache versions
+
+`styles.css`, `script.js`, `infographics.js` and `manifest.js` bumped to `?v=20261130b` in
+`index.html`, and the three that `about.html` loads bumped to match.
+
+### Verification
+
+- Catalog: 54 entries, 10 in ai-tutorials, every thumbnail mapped in the manifest.
+- Homepage: the featured card renders first and full-width in AI Tutorials, "10 resources", 7 cards
+  visible with "View all 10"; other sections still show 6. No horizontal overflow at 1024px or 375px.
+  Clicking the card opens the guide; its wordmark returns home.
+- `.claude/serve.py` still cannot read the Desktop folder, so checks ran against a temporary copy.

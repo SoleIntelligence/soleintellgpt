@@ -51,5 +51,6 @@ window.GUIDEWIRE_THUMBNAILS = {
   "Sole Intelligence Images/student_recruitment.png": "assets/thumbnails/student_recruitment.webp",
   "Sole Intelligence Images/tmt_slippage.png": "assets/thumbnails/tmt_slippage.webp",
   "Sole Intelligence Images/twoboards.png": "assets/thumbnails/twoboards.webp",
-  "Sole Intelligence Images/warroom.png": "assets/thumbnails/warroom.webp"
+  "Sole Intelligence Images/warroom.png": "assets/thumbnails/warroom.webp",
+  "Sole Intelligence Images/weekly-literature-update.png": "assets/thumbnails/weekly-literature-update.webp"
 };

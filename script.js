@@ -83,7 +83,7 @@
       : date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
   };
   function resourceCard(item, index) {
-    return `<a class="resource-card" href="${escape(item.url)}" data-card-index="${index}"><div class="resource-image"><img src="${escape(window.GUIDEWIRE_THUMBNAILS?.[item.thumbnail] || item.thumbnail)}" alt="" width="640" height="400" loading="lazy"></div><div class="resource-copy"><p class="resource-kicker">${escape(item.kicker || "Infographic")}</p><h3>${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p><div class="resource-bottom"><time datetime="${escape(item.date)}">${escape(dateLabel(item.date))}</time><span>Explore <span aria-hidden="true">↗</span></span></div></div></a>`;
+    return `<a class="resource-card${item.featured ? " is-featured" : ""}" href="${escape(item.url)}" data-card-index="${index}"><div class="resource-image"><img src="${escape(window.GUIDEWIRE_THUMBNAILS?.[item.thumbnail] || item.thumbnail)}" alt="" width="640" height="400" loading="lazy"></div><div class="resource-copy"><p class="resource-kicker">${escape(item.kicker || "Infographic")}</p><h3>${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p><div class="resource-bottom"><time datetime="${escape(item.date)}">${escape(dateLabel(item.date))}</time><span>Explore <span aria-hidden="true">↗</span></span></div></div></a>`;
   }
   const search = $("#resource-search");
   let activeFilter = "all";
@@ -94,7 +94,11 @@
     $$(".resource-grid[data-category]").forEach((grid) => {
       const records = items
         .filter((item) => item.category === grid.dataset.category)
-        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        .sort(
+          (a, b) =>
+            !!b.featured - !!a.featured ||
+            (b.date || "").localeCompare(a.date || ""),
+        );
       grid.innerHTML = records.map(resourceCard).join("");
       $$(".resource-card", grid).forEach((card, index) => {
         card.dataset.search = normalize(
@@ -120,7 +124,11 @@
         );
         totalMatches += matches.length;
         section.hidden = matches.length === 0;
-        const visibleLimit = query || expanded.has(category) ? Infinity : 6;
+        // A featured centerpiece spans the full row, so show one extra card
+        // to keep the grid below it in complete rows.
+        const pageSize = $(".resource-card.is-featured", section) ? 7 : 6;
+        const visibleLimit =
+          query || expanded.has(category) ? Infinity : pageSize;
         cards.forEach((card) => {
           const i = matches.indexOf(card);
           card.hidden = i < 0 || i >= visibleLimit;
@@ -128,7 +136,7 @@
         $(".category-count", section).textContent =
           `${matches.length} ${matches.length === 1 ? "resource" : "resources"}`;
         const button = $("[data-more]", section);
-        button.hidden = !!query || matches.length <= 6;
+        button.hidden = !!query || matches.length <= pageSize;
         button.setAttribute("aria-expanded", String(expanded.has(category)));
         button.innerHTML = expanded.has(category)
           ? 'Show fewer resources <span aria-hidden="true">↑</span>'

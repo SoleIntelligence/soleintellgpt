@@ -7,7 +7,8 @@
 //      under the matching category on the home page.
 //
 // Required fields: title, description, category, url
-// Optional fields: kicker, date (YYYY-MM-DD), thumbnail (path to image)
+// Optional fields: kicker, date (YYYY-MM-DD), thumbnail (path to image),
+//   featured (true pins the card first in its section as a full-width centerpiece)
 //
 // Category IDs must match the section IDs in index.html:
 //   "ai-tutorials"      -> AI Tutorials
@@ -520,5 +521,15 @@ window.INFOGRAPHICS = [
     url: "bots-fighting-bots.html",
     date: "2026-11-30",
     thumbnail: "Sole Intelligence Images/bots-fighting-bots.png"
+  },
+  {
+    title: "Your Week in the Literature",
+    description: "Let AI read the week for you. Set up a weekly PubMed scan with one reusable prompt that surfaces up to five papers for your specialty every Monday, each linked back to its source.",
+    kicker: "Featured Guide",
+    category: "ai-tutorials",
+    url: "weekly-literature-update.html",
+    date: "2026-11-30",
+    thumbnail: "Sole Intelligence Images/weekly-literature-update.png",
+    featured: true
   }
 ]
