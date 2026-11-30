@@ -12,6 +12,7 @@ window.GUIDEWIRE_THUMBNAILS = {
   "Sole Intelligence Images/apma_history.png": "assets/thumbnails/apma_history.webp",
   "Sole Intelligence Images/appendix_s.png": "assets/thumbnails/appendix_s.webp",
   "Sole Intelligence Images/board_pass_rates.png": "assets/thumbnails/board_pass_rates.webp",
+  "Sole Intelligence Images/bots-fighting-bots.png": "assets/thumbnails/bots-fighting-bots.webp",
   "Sole Intelligence Images/boardstudy.png": "assets/thumbnails/boardstudy.webp",
   "Sole Intelligence Images/clawback.png": "assets/thumbnails/clawback.webp",
   "Sole Intelligence Images/cms_delays.png": "assets/thumbnails/cms_delays.webp",

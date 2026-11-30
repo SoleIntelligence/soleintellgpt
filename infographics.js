@@ -511,5 +511,14 @@ window.INFOGRAPHICS = [
     url: "aipodmed.html",
     date: "2026-11-02",
     thumbnail: "Sole Intelligence Images/aipodmed.png"
+  },
+  {
+    title: "Bots Fighting Bots",
+    description: "AI makes it easier to build a hospital claim, challenge it and appeal it. But is AI leading to overdocumentation and billing inflation?",
+    kicker: "Policy & Practice",
+    category: "ai-tutorials",
+    url: "bots-fighting-bots.html",
+    date: "2026-11-30",
+    thumbnail: "Sole Intelligence Images/bots-fighting-bots.png"
   }
 ]

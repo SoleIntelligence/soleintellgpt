@@ -305,3 +305,42 @@ colour (`#FBFAF6`), so nothing is cropped. 32 KB.
   overflow at 375px.
 - `.claude/serve.py` could not be started this session (macOS denied the preview process access
   to the Desktop folder), so the checks ran against a temporary copy served from outside it.
+
+## Bots Fighting Bots article (2026-11-30)
+
+### New page
+
+`bots-fighting-bots.html`, "Bots Fighting Bots" (AI, hospital coding intensity and payment rules),
+supplied by Peter with its cover `Sole Intelligence Images/bots-fighting-bots.png` (1674x1186).
+Self-contained, no scripts. Catalogued under `ai-tutorials` with kicker "Policy & Practice" and date
+`2026-11-30`, so it leads that section. Added to `infographics.js`, `assets/thumbnails/manifest.js`,
+and the no-JavaScript fallback grid in `index.html` (AI Tutorials `data-card-index` renumbered,
+count 8 -> 9). Catalog total is now 53.
+
+Fixes in the page itself:
+
+- Header and footer "The Guidewire" brand links pointed at the Substack; both now return to
+  `index.html`.
+- Added a canonical link, `og:site_name`, `og:url`, `og:image` (+ dimensions) and
+  `twitter:card` / `twitter:image`, using absolute `https://soleintell.com/` URLs.
+
+### Thumbnail
+
+`assets/thumbnails/bots-fighting-bots.webp` is 960x600 (1.6:1, matching the AI Tutorials cards).
+The cover is 1.41:1 on a gradient background, so padding would show seams; instead it is cropped
+90px from the top and 50px from the bottom (empty background only — the title and dek are intact),
+then scaled. 26 KB.
+
+### Cache versions
+
+`styles.css`, `script.js`, `infographics.js` and `manifest.js` bumped to `?v=20261130a` in
+`index.html`, and the three that `about.html` loads bumped to match.
+
+### Verification
+
+- Catalog: 53 entries, 9 in ai-tutorials, unique urls, every thumbnail mapped in the manifest.
+- Homepage: the card renders first in AI Tutorials with the full title art, "9 resources", and
+  clicking it opens the article. Article: in-page anchors resolve, brand links go home, no
+  horizontal overflow, no failed requests.
+- As before, `.claude/serve.py` could not read the Desktop folder, so checks ran against a
+  temporary copy served from outside it.
