@@ -394,3 +394,23 @@ ffmpeg here cannot write WebP). The capture itself is not stored in the repo; on
   visible with "View all 10"; other sections still show 6. No horizontal overflow at 1024px or 375px.
   Clicking the card opens the guide; its wordmark returns home.
 - `.claude/serve.py` still cannot read the Desktop folder, so checks ran against a temporary copy.
+
+## The Bomb & The Model, revised edition (2026-12-01)
+
+`the_bomb_and_the_model.html` is the reissued dossier (new § 06 Dispatch), supplied by Peter with its
+cover `Sole Intelligence Images/the_bomb_and_the_model.png` (1628x1274). At Peter's choice it
+replaces the May edition rather than adding a second card:
+
+- The existing `politics-culture` catalog entry now points to the new page and cover, with a new
+  description and date `2026-12-01`, so it leads that section. Catalog total stays 54 (29 in
+  Politics & Culture).
+- `nuclear.html` is now a short forwarding page (meta refresh + canonical, noindex) so old shared
+  links land on the new page. The previous version remains in git history. `nuclear.png` and
+  `nuclear.webp` are kept, unused.
+- No-JavaScript fallback grid in `index.html`: card moved to the front, Politics & Culture
+  `data-card-index` renumbered 0–28.
+- Added author, description, canonical, Open Graph and Twitter tags to the new page.
+- Thumbnail `assets/thumbnails/the_bomb_and_the_model.webp`, 960x600, cropped from the cover
+  (cut-off top line and a dark corner artifact removed, title and dek intact), 35 KB; added to
+  `manifest.js`.
+- Cache versions bumped to `?v=20261201a` in `index.html` and `about.html`.

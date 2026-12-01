@@ -371,12 +371,12 @@ window.INFOGRAPHICS = [
   },
   {
     title: "The Bomb & The Model",
-    description: "A comparative cultural dossier on how the rhetoric and existential stakes of the nuclear age echo in the age of AI.",
+    description: "Reissued with a new Dispatch: how the rhetoric and existential stakes of the nuclear arms race have been inherited, and mutated, by the race to build frontier AI.",
     kicker: "Cultural Dossier",
     category: "politics-culture",
-    url: "nuclear.html",
-    date: "2026-05-05",
-    thumbnail: "Sole Intelligence Images/nuclear.png"
+    url: "the_bomb_and_the_model.html",
+    date: "2026-12-01",
+    thumbnail: "Sole Intelligence Images/the_bomb_and_the_model.png"
   },
   {
     title: "The Diabetic Foot Bill — Video",

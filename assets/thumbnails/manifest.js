@@ -38,6 +38,7 @@ window.GUIDEWIRE_THUMBNAILS = {
   "Sole Intelligence Images/lapidus.png": "assets/thumbnails/lapidus.webp",
   "Sole Intelligence Images/leave-the-matches-at-home.png": "assets/thumbnails/leave-the-matches-at-home.webp",
   "Sole Intelligence Images/microfx.png": "assets/thumbnails/microfx.webp",
+  "Sole Intelligence Images/the_bomb_and_the_model.png": "assets/thumbnails/the_bomb_and_the_model.webp",
   "Sole Intelligence Images/nuclear.png": "assets/thumbnails/nuclear.webp",
   "Sole Intelligence Images/one_accreditor.png": "assets/thumbnails/one_accreditor.webp",
   "Sole Intelligence Images/one_board.png": "assets/thumbnails/one_board.webp",
