@@ -414,3 +414,38 @@ replaces the May edition rather than adding a second card:
   (cut-off top line and a dark corner artifact removed, title and dek intact), 35 KB; added to
   `manifest.js`.
 - Cache versions bumped to `?v=20261201a` in `index.html` and `about.html`.
+
+## Build a Board Study System (2026-12-05)
+
+### New page
+
+`AI-Board-Study.html`, "Build a Board Study System" (references folder, board-style questions, and a
+Markdown ledger that sets the next drill), supplied by Peter without a cover. It is a new guide, not
+a revision of `boardstudy.html` (the NotebookLM piece), so both stay in the catalog. Catalogued under
+`ai-tutorials` with kicker "Field Manual" and date `2026-12-05`, so it sits right after the featured
+literature guide. The card description is the page's own standfirst. Added to `infographics.js`,
+`assets/thumbnails/manifest.js`, and the no-JavaScript fallback grid in `index.html` (AI Tutorials
+`data-card-index` renumbered 0-10, count 10 -> 11). Catalog total is now 55.
+
+Fixes in the page itself:
+
+- The masthead wordmark "The Guidewire" was plain text and nothing returned to the site; it now
+  links to `index.html`, styled to look unchanged.
+- Added canonical, `og:*` (site name, url, title, description, image + dimensions) and
+  `twitter:card` / `twitter:image`, using absolute `https://soleintell.com/` URLs.
+
+### Cover and thumbnail
+
+No cover was supplied, so one was built: `Sole Intelligence Images/AI-Board-Study.png`, 1600x1000.
+It is an HTML artboard that reuses the page's own embedded fonts (Newsreader, JetBrains Mono),
+palette, grid-paper ground and register-mark rule: headline, standfirst and byline on the left; the
+page's "Starter folder" terminal and its Read / Retrieve / Answer / Save loop on the right. All text
+is taken from the page. Rendered with headless Chrome at 2x and downscaled with Lanczos.
+
+`assets/thumbnails/AI-Board-Study.webp` is the same image at 960x600 (1.6:1, the AI Tutorials card
+shape, so nothing is cropped), WebP quality 86, 33 KB. Made with Pillow.
+
+### Cache versions
+
+`styles.css`, `script.js`, `infographics.js` and `manifest.js` bumped to `?v=20261205a` in
+`index.html`, and the three that `about.html` loads bumped to match.

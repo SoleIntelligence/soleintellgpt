@@ -1,6 +1,7 @@
 // Optimized previews; original artwork and infographic catalog remain unchanged.
 window.GUIDEWIRE_THUMBNAILS = {
   "Sole Intelligence Images/2ndmpj.png": "assets/thumbnails/2ndmpj.webp",
+  "Sole Intelligence Images/AI-Board-Study.png": "assets/thumbnails/AI-Board-Study.webp",
   "Sole Intelligence Images/Dunning_krueger.png": "assets/thumbnails/Dunning_krueger.webp",
   "Sole Intelligence Images/GEO_how_to.png": "assets/thumbnails/GEO_how_to.webp",
   "Sole Intelligence Images/HOD_hx.png": "assets/thumbnails/HOD_hx.webp",

@@ -531,5 +531,14 @@ window.INFOGRAPHICS = [
     date: "2026-11-30",
     thumbnail: "Sole Intelligence Images/weekly-literature-update.png",
     featured: true
+  },
+  {
+    title: "Build a Board Study System",
+    description: "Give AI your reference material and have it write board-style questions. One Markdown file tells it what to test the next time you sit down.",
+    kicker: "Field Manual",
+    category: "ai-tutorials",
+    url: "AI-Board-Study.html",
+    date: "2026-12-05",
+    thumbnail: "Sole Intelligence Images/AI-Board-Study.png"
   }
 ]
