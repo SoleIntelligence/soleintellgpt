@@ -374,7 +374,7 @@ window.INFOGRAPHICS = [
     description: "Reissued with a new Dispatch: how the rhetoric and existential stakes of the nuclear arms race have been inherited, and mutated, by the race to build frontier AI.",
     kicker: "Cultural Dossier",
     category: "politics-culture",
-    url: "the_bomb_and_the_model.html",
+    url: "the-bomb-and-the-model",
     date: "2026-12-01",
     thumbnail: "Sole Intelligence Images/the_bomb_and_the_model.png"
   },

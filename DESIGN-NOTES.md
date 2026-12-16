@@ -449,3 +449,18 @@ shape, so nothing is cropped), WebP quality 86, 33 KB. Made with Pillow.
 
 `styles.css`, `script.js`, `infographics.js` and `manifest.js` bumped to `?v=20261205a` in
 `index.html`, and the three that `about.html` loads bumped to match.
+
+## The Bomb & The Model moved to /the-bomb-and-the-model (2026-12-16)
+
+Peter's Substack links to `www.soleintell.com/the-bomb-and-the-model`, which 404'd because the page
+was `the_bomb_and_the_model.html`. Peter wanted the page itself to match the Substack link, with no
+Vercel config (a `vercel.json` redirect was tried and removed).
+
+- The page now lives at `the-bomb-and-the-model/index.html`. Vercel serves a folder's `index.html`
+  at the bare folder path, so `/the-bomb-and-the-model` works with no settings. The page has no
+  relative asset paths, so the folder move breaks nothing inside it.
+- Canonical and `og:url` updated to `https://soleintell.com/the-bomb-and-the-model`.
+- `index.html` fallback card and `infographics.js` entry now link to `the-bomb-and-the-model`.
+- `the_bomb_and_the_model.html` and `nuclear.html` are now redirect stubs to `/the-bomb-and-the-model`,
+  so links shared before today still work.
+- Cover and thumbnail images keep their underscore names (not visible in any shared link).
