@@ -1,1977 +1,258 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      try {
-        const t = localStorage.getItem("guidewire-appearance");
-        if (t === "light" || t === "dark")
-          document.documentElement.dataset.theme = t;
-      } catch {}
-    </script>
-    <meta
-      name="description"
-      content="The GuideWire, from Sole Intelligence — practical AI tools and knowledge for podiatry students and residents."
-    />
-    <meta name="theme-color" content="#070c10" />
-    <title>The GuideWire — Sole Intelligence</title>
-    <link
-      rel="icon"
-      href="assets/images/guidewire-mark.webp"
-      type="image/webp"
-    />
-    <link
-      rel="preload"
-      href="assets/fonts/barlow-condensed-800.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="styles.css?v=20261205a" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sole Intelligence — AI that works for doctors, so doctors can work for patients</title>
+    <meta name="description" content="AI that works for doctors, so doctors can work for patients. Sole Intelligence builds practical AI tools for physicians, starting with podiatry: CodeWire, the Fellowship Map, AI tutorials and The GuideWire editorial." />
+    <meta name="theme-color" content="#05090c" />
+    <link rel="icon" href="assets/images/guidewire-mark.webp" />
+    <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+    <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion");</script>
+    <link rel="stylesheet" href="portal.css?v=20261219b" />
     <script src="assets/vendor/gsap.min.js" defer></script>
     <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-    <script src="assets/thumbnails/manifest.js?v=20261205a" defer></script>
-    <script src="infographics.js?v=20261205a" defer></script>
-    <script src="script.js?v=20261205a" defer></script>
+    <script src="assets/thumbnails/manifest.js" defer></script>
+    <script src="infographics.js" defer></script>
+    <script src="tools.js?v=20261218a" defer></script>
+    <script src="portal.js?v=20261219a" defer></script>
   </head>
-  <body class="home-page">
-    <div id="top"></div>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="nav-wrap">
-        <a href="#top" class="brand"
-          ><img
-            src="assets/images/guidewire-mark.webp"
-            width="44"
-            height="44"
-            alt=""
-          /><span class="brand-words"
-            ><span class="brand-name">The GuideWire</span
-            ><span class="brand-parent">by Sole Intelligence</span></span
-          ></a
-        >
-        <button
-          class="menu-toggle"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Toggle menu"
-        >
-          <span class="menu-label">Menu</span
-          ><span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
-        </button>
+        <a href="index.html" class="brand"><img src="assets/images/guidewire-mark.webp" width="38" height="38" alt="" /><span><span class="brand-name">Sole Intelligence</span><span class="brand-sub">AI tools for physicians</span></span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-          <a href="#top" aria-current="page">Home</a
-          ><a href="#ai-tutorials">AI Tutorials</a
-          ><a href="#politics-culture">Politics &amp; Culture</a
-          ><a href="#student-resident">Education</a
-          ><a
-            href="https://www.instagram.com/dr.peter.sorensen/"
-            target="_blank"
-            rel="noreferrer"
-            >Instagram ↗</a
-          ><a href="about.html">About</a
-          ><a
-            href="https://substack.com/@petersorensendpm"
-            target="_blank"
-            rel="noreferrer"
-            class="nav-cta"
-            >Substack <span aria-hidden="true">↗</span></a
-          >
+          <a href="index.html#tools" aria-current="page">Tools</a>
+          <a href="ai-tutorials.html">AI Tutorials</a>
+          <a href="fellowship-map.html">Fellowship Map</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a href="guidewire.html">The GuideWire</a>
+          <a href="about.html">About</a>
+          <a class="nav-ig" href="https://www.instagram.com/dr.peter.sorensen/" target="_blank" rel="noreferrer" aria-label="Instagram: @dr.peter.sorensen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="nav-ig-label">Instagram</span></a>
+          <a class="nav-cta" href="https://substack.com/@petersorensendpm" target="_blank" rel="noreferrer">Subscribe ↗</a>
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="hero">
-        <div class="hero-inner container">
-          <div class="hero-copy">
-            <p class="eyebrow">For the next generation of podiatrists</p>
-            <h1>
-              <span class="line"><span>THINK</span></span
-              ><span class="line"><span>FORWARD.</span></span>
-            </h1>
-            <p class="hero-lead">
-              Practical AI. Real-world medicine.<br />A clearer path through
-              podiatry training.
-            </p>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-video" aria-hidden="true">
+          <video src="assets/video/guidewire-hero-peter.mp4" poster="assets/video/guidewire-hero-peter-start.jpg" autoplay muted playsinline preload="auto" data-autoplay data-once></video>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-spot" aria-hidden="true"></div>
+        <div class="hero-hud hud" aria-hidden="true">
+                    <span class="br">Tools <b>03</b> live<br />Free · No sign-up</span>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">AI tools for physicians</p>
+          <h1 class="display" id="hero-title">
+            <span class="line"><span>AI that works</span></span>
+            <span class="line"><span class="accent">for doctors.</span></span>
+          </h1>
+          <div class="hero-sub">
+            <p class="hero-mission"><strong>So doctors can work for patients.</strong><span class="accent">Free tools, tutorials and writing from a resident who builds his own.</span></p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#explore"
-                >Browse the work <span aria-hidden="true">↘</span></a
-              ><a
-                class="button button-text"
-                href="https://substack.com/@petersorensendpm"
-                target="_blank"
-                rel="noreferrer"
-                >Read the Substack <span aria-hidden="true">↗</span></a
-              >
+              <a class="btn btn-primary" href="#tools">Explore the tools <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" href="tools/codewire/index.html">Open CodeWire <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <img
-              src="assets/images/guidewire-foot-kwire-v2.webp"
-              alt=""
-              width="1254"
-              height="1254"
-              fetchpriority="high"
-            />
-            <div class="hero-art-reveal"></div>
+          <nav class="launcher" id="launcher" aria-label="Quick launch">
+            <a class="launch" href="tools/codewire/index.html"><span class="ix">01</span><span><strong>CodeWire</strong><small>Learn the reasoning behind the code.</small></span><span class="go" aria-hidden="true">↗</span></a>
+            <a class="launch" href="fellowship-map.html"><span class="ix">02</span><span><strong>Fellowship Map</strong><small>Every verified program, on one map.</small></span><span class="go" aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>CodeWire</span><i>✦</i><span>Fellowship Map</span><i>✦</i><span>AI Tutorials</span><i>✦</i><span>The GuideWire</span><i>✦</i><span>Free for every physician</span><i>✦</i>
+          <span>CodeWire</span><i>✦</i><span>Fellowship Map</span><i>✦</i><span>AI Tutorials</span><i>✦</i><span>The GuideWire</span><i>✦</i><span>Free for every physician</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="statement" aria-label="Mission">
+        <div class="wrap">
+          <p class="eyebrow">The mission</p>
+          <p class="big">Freeing physicians from the clerical weight of modern healthcare.</p>
+          <div class="tail" data-rise>
+            <p>AI that works for doctors, so doctors can work for patients.</p>
           </div>
         </div>
       </section>
-      <section class="mission-section">
-        <div class="container">
-          <h2 class="mission-statement" data-word-reveal>
-            A little guidance.<br />A bigger possibility.
-          </h2>
-          <div class="mission-notes">
-            <p>
-              Sole Intelligence equips podiatry students and residents with the
-              AI tools and knowledge to become more effective clinicians,
-              stronger leaders, and the practitioners the profession needs next.
-            </p>
+
+      <section class="section" id="tools" aria-labelledby="tools-title" style="padding-top: 0">
+        <div class="wrap">
+          <div class="section-head">
             <div>
-              <h3>Why “GuideWire”?</h3>
-              <p>
-                A guidewire is the quiet tool that gets the bigger one to the
-                right place. That's the goal here: get useful AI to the people
-                doing the work.
-              </p>
+              <p class="eyebrow">01 · The toolkit</p>
+              <h2 class="display" id="tools-title">Tools that<br /><span class="outline">give time back.</span></h2>
             </div>
+            <p class="lead" data-rise>Free, browser-based and built for real clinical days. Each one solves a problem I hit in training. New tools land here first.</p>
           </div>
-        </div>
-        <div class="image-marquee" aria-hidden="true">
-          <div class="marquee-row marquee-row-0">
-            <img
-              src="assets/thumbnails/boardstudy.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/GEO_how_to.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/fellowship-database.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/lapidus.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/Dunning_krueger.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            />
-          </div>
-          <div class="marquee-row marquee-row-1">
-            <img
-              src="assets/thumbnails/industry.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/acgme.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/fellowship-map.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/feedback_is_a_gift.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            /><img
-              src="assets/thumbnails/infographics.webp"
-              alt=""
-              loading="lazy"
-              width="420"
-              height="270"
-            />
+          <div class="tool-stack" id="tool-stack">
+            <div class="tool-panel"><a class="tool-card featured" href="tools/codewire/index.html"><div class="tool-body"><h3>CodeWire</h3><p class="tool-tagline">Learn the reasoning behind the code.</p></div></a></div>
+            <div class="tool-panel"><a class="tool-card" href="fellowship-map.html"><div class="tool-body"><h3>The Fellowship Map</h3></div></a></div>
           </div>
         </div>
       </section>
-      <section
-        id="explore"
-        class="explore-section"
-        aria-labelledby="explore-heading"
-      >
-        <div class="container explore-intro">
-          <h2 id="explore-heading" data-reveal>Find what you need<br />to pave your own path forward.</h2>
-          <p>
-            Find AI tutorials to help you improve your workflows. Find explanations of difficult surgery topics.<br />Find clarification of the podiatry profession's challenges. And help find solutions.
-          </p>
-        </div>
-        <div class="pathways">
-          <article class="pathway pathway-ai">
-            <div class="pathway-inner container">
-              <div class="pathway-copy">
-                <span class="pathway-category">AI Tutorials</span>
-                <h3>MAKE AI<br />USEFUL.</h3>
-                <p>
-                  Medicine first. AI without hype. Practical tools for learning,
-                  research, and the work in front of you.
-                </p>
-                <a class="button button-dark" href="#ai-tutorials"
-                  >Explore AI Tutorials <span aria-hidden="true">↗</span></a
-                >
-              </div>
-              <div class="pathway-image">
-                <img
-                  src="assets/thumbnails/weekly-literature-update.webp"
-                  alt="Let AI read the week for you: preview of the Your Week in the Literature guide"
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                />
-              </div>
+
+      <section class="section map-feature" id="fellowship" aria-labelledby="map-title">
+        <div class="wrap">
+          <div class="map-head">
+            <div>
+              <p class="eyebrow">02 · Featured · Free for every applicant</p>
+              <h2 class="display" id="map-title">The Fellowship<br />Map.</h2>
             </div>
-          </article>
-          <article class="pathway pathway-politics">
-            <div class="pathway-inner container">
-              <div class="pathway-copy">
-                <span class="pathway-category">Politics &amp; Culture</span>
-                <h3>KNOW THE<br />BIGGER PICTURE.</h3>
-                <p>
-                  Policy, power, and the future of podiatry. Understand the
-                  forces shaping the profession you're stepping into.
-                </p>
-                <a class="button button-dark" href="#politics-culture"
-                  >Explore Politics &amp; Culture
-                  <span aria-hidden="true">↗</span></a
-                >
-              </div>
-              <div class="pathway-image">
-                <img
-                  src="assets/thumbnails/acgme.webp"
-                  alt="Preview of the podiatry accreditation explainer"
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </article>
-          <article class="pathway pathway-education">
-            <div class="pathway-inner container">
-              <div class="pathway-copy">
-                <span class="pathway-category"
-                  >Student &amp; Resident Education</span
-                >
-                <h3>BUILD YOUR<br />NEXT CHAPTER.</h3>
-                <p>
-                  Explore the Pod Fellowship Map. Read surgical
-                  references, board prep, and perspective for the training
-                  years.
-                </p>
-                <a class="button button-dark" href="#student-resident"
-                  >Explore Education <span aria-hidden="true">↗</span></a
-                >
-              </div>
-              <div class="pathway-image">
-                <img
-                  src="assets/thumbnails/fellowship-map.webp"
-                  alt="Preview of The Fellowship Map"
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section
-        class="fellowship-feature"
-        aria-labelledby="fellowship-feature-title"
-      >
-        <div class="container fellowship-feature-grid">
-          <div class="fellowship-feature-copy" data-reveal>
-            <h2 id="fellowship-feature-title">THE FELLOWSHIP MAP.</h2>
-            <p class="fellowship-feature-lead">
-              Explore 90 verified podiatric fellowship programs by city and
-              tier. See where opportunities cluster, compare oversight, and
-              spot the gaps.
-            </p>
-            <dl class="fellowship-feature-facts">
-              <div>
-                <dt>90</dt>
-                <dd>verified programs</dd>
-              </div>
-              <div>
-                <dt>5</dt>
-                <dd>verification tiers</dd>
-              </div>
-              <div>
-                <dt>24</dt>
-                <dd>states with no listing</dd>
-              </div>
+            <p class="lead" data-rise>Explore 90 verified podiatric fellowship programs by city and tier. See where opportunities cluster, compare oversight, and spot the gaps.</p>
+          </div>
+          <div class="map-stage">
+            <a class="map-visual" href="fellowship-map.html" aria-label="Open The Fellowship Map">
+              <span class="map-badge">Live map</span>
+              <img src="assets/thumbnails/fellowship-map.webp" alt="Map of verified podiatric fellowship programs across the United States" width="960" height="550" loading="lazy" />
+            </a>
+          </div>
+          <div class="map-foot">
+            <dl class="map-facts">
+              <div><dt data-countup="90">90</dt><dd>Verified programs</dd></div>
+              <div><dt data-countup="5">5</dt><dd>Verification tiers</dd></div>
+              <div><dt data-countup="24">24</dt><dd>States with no listing</dd></div>
             </dl>
-            <a class="button button-primary" href="fellowship-map.html"
-              >Explore the map <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <a
-            class="fellowship-feature-visual"
-            href="fellowship-map.html"
-            aria-label="Open The Fellowship Map"
-            data-reveal
-          >
-            <img
-              src="assets/thumbnails/fellowship-map.webp"
-              alt="Map of verified podiatric fellowship programs across the United States"
-              width="960"
-              height="550"
-              loading="lazy"
-            />
-          </a>
-        </div>
-      </section>
-      <section id="library" class="library-section">
-        <div class="container">
-          <div class="library-intro">
-            <p class="eyebrow">The resource library</p>
-            <h2 data-reveal>FOLLOW YOUR<br />CURIOSITY.</h2>
-            <p>Explore the collection. Find something you can use today.</p>
-          </div>
-          <div class="library-tools" hidden>
-            <label class="search-box"
-              ><span class="sr-only">Search resources</span
-              ><span aria-hidden="true">⌕</span
-              ><input
-                id="resource-search"
-                type="search"
-                placeholder="Search topics, tools, and ideas…"
-                autocomplete="off"
-              /><kbd aria-hidden="true">/</kbd></label
-            >
-            <div class="filter-buttons" aria-label="Filter resources">
-              <button class="is-active" data-filter="all" aria-pressed="true">
-                All resources</button
-              ><button data-filter="ai-tutorials" aria-pressed="false">
-                AI</button
-              ><button data-filter="politics-culture" aria-pressed="false">
-                Politics &amp; Culture</button
-              ><button data-filter="student-resident" aria-pressed="false">
-                Education
-              </button>
+            <div class="map-actions">
+              <a class="btn btn-dark" href="fellowship-map.html">Explore the map <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="fellowship-database.html">Database</a>
+              <a class="btn btn-ghost" href="fellowship-dossier.html">Dossier</a>
             </div>
-          </div>
-          <p
-            id="search-status"
-            class="search-status"
-            role="status"
-            aria-live="polite"
-          ></p>
-          <section
-            class="category-section"
-            id="ai-tutorials"
-            data-category-section="ai-tutorials"
-          >
-            <div class="category-heading">
-              <h2>AI Tutorials</h2>
-              <span class="category-count">11 resources</span>
-            </div>
-            <p class="category-description">
-              Walk-throughs and reference guides for the AI tools worth knowing:
-              in clinic, on the wards, and at the desk.
-            </p>
-            <div class="resource-grid" data-category="ai-tutorials">
-              <a
-                class="resource-card is-featured"
-                href="weekly-literature-update.html"
-                data-card-index="0"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/weekly-literature-update.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Featured Guide</p>
-                  <h3>Your Week in the Literature</h3>
-                  <p class="resource-description">
-                    Let AI read the week for you. Set up a weekly PubMed scan
-                    with one reusable prompt that surfaces up to five papers for
-                    your specialty every Monday, each linked back to its source.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-11">2026-11</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="AI-Board-Study.html"
-                data-card-index="1"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/AI-Board-Study.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Field Manual</p>
-                  <h3>Build a Board Study System</h3>
-                  <p class="resource-description">
-                    Give AI your reference material and have it write
-                    board-style questions. One Markdown file tells it what to
-                    test the next time you sit down.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-12">2026-12</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="bots-fighting-bots.html"
-                data-card-index="2"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/bots-fighting-bots.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Policy &amp; Practice</p>
-                  <h3>Bots Fighting Bots</h3>
-                  <p class="resource-description">
-                    AI makes it easier to build a hospital claim, challenge it
-                    and appeal it. But is AI leading to overdocumentation and
-                    billing inflation?
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-11">2026-11</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="aipodmed.html"
-                data-card-index="3"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/aipodmed.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI in Education</p>
-                  <h3>AI Is Rewriting Podiatric Education</h3>
-                  <p class="resource-description">
-                    AI can build clinical skill or wear it down, depending on
-                    how it&#x27;s taught. Podiatry has almost no research on how
-                    DPM students learn with it, and a profession this small can
-                    figure it out first.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-11">2026-11</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="GEO_how_to.html"
-                data-card-index="4"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/GEO_how_to.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI How To</p>
-                  <h3>GEO Ate SEO</h3>
-                  <p class="resource-description">
-                    Generative-engine optimization is rewiring how patients find
-                    you. How it differs from SEO — and what the hype gets dead
-                    wrong.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="deskilling.html"
-                data-card-index="5"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/deskilling.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI in Practice</p>
-                  <h3>The Deskilling Turn</h3>
-                  <p class="resource-description">
-                    2026 is the year clinicians started naming AI skill-erosion
-                    out loud. The fix isn&#x27;t less AI — it&#x27;s treating AI
-                    as a competency.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="Lawful Access.html"
-                data-card-index="6"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/Lawful_access.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI &amp; the Law</p>
-                  <h3>Lawful Access</h3>
-                  <p class="resource-description">
-                    The AI copyright lawsuits look like chaos — but for a
-                    resident the practical rules are older and shorter than the
-                    headlines suggest.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="Irresponsible.html"
-                data-card-index="7"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/irresponsible.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI in Practice</p>
-                  <h3>AI Literacy Is a Clinical Skill</h3>
-                  <p class="resource-description">
-                    The real risk isn&#x27;t a machine taking your job —
-                    it&#x27;s trusting an AI output you can&#x27;t verify. Why
-                    AI literacy now belongs in the clinical skillset.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="ai_ethics.html"
-                data-card-index="8"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/ai_ethics.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Ethics &amp; Policy</p>
-                  <h3>The Ethical Weight of AI</h3>
-                  <p class="resource-description">
-                    Five questions every healthcare professional should be able
-                    to answer about who owns AI, how it was built, and what it
-                    costs the planet.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="boardstudy.html"
-                data-card-index="9"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/boardstudy.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI How To</p>
-                  <h3>AI Powered Board Study</h3>
-                  <p class="resource-description">
-                    How to use NotebookLM to become an ACTIVE learner, and how
-                    to use Claude if you&#x27;re brave enough to try.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-05">2025-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="how_to_infographics.html"
-                data-card-index="10"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/infographics.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">AI How To</p>
-                  <h3>Handwritten Notes to AI Infographic</h3>
-                  <p class="resource-description">
-                    Start building your digital brain by converting all those
-                    paper notes into something actually useful.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-05">2025-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              >
-            </div>
-            <button class="load-more" data-more="ai-tutorials" hidden>
-              View all 11 resources <span aria-hidden="true">↓</span>
-            </button>
-          </section>
-          <section
-            class="category-section"
-            id="politics-culture"
-            data-category-section="politics-culture"
-          >
-            <div class="category-heading">
-              <h2>Podiatry Politics & Culture</h2>
-              <span class="category-count">29 resources</span>
-            </div>
-            <p class="category-description">
-              The forces shaping the profession: legislation, advocacy, scope,
-              identity, and where podiatry shows up in the wider world.
-            </p>
-            <div class="resource-grid" data-category="politics-culture">
-              <a class="resource-card" href="the-bomb-and-the-model" data-card-index="0"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/the_bomb_and_the_model.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Cultural Dossier</p>
-                  <h3>The Bomb &amp; The Model</h3>
-                  <p class="resource-description">
-                    Reissued with a new Dispatch: how the rhetoric and
-                    existential stakes of the nuclear arms race have been
-                    inherited, and mutated, by the race to build frontier AI.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-12">2026-12</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="board_pass_rates.html"
-                data-card-index="1"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/board_pass_rates.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Transparency</p>
-                  <h3>ABFAS Pass Rates: What Applicants Can See</h3>
-                  <p class="resource-description">
-                    ABFAS publishes national pass rates by class, never by
-                    program. What the public charts measure, and where they stop
-                    short.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-09">2026-09</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="cms_delays.html"
-                data-card-index="2"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/cms_delays.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Coverage Policy</p>
-                  <h3>When Will Medicare Decide?</h3>
-                  <p class="resource-description">
-                    A complete local coverage request has no firm deadline for a
-                    final decision — and the four dates CMS should publish for
-                    every one.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-09">2026-09</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="professional_literacy.html"
-                data-card-index="3"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/professional_literacy.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">ELP Capstone</p>
-                  <h3>Podiatry&#39;s Alphabet Soup Problem</h3>
-                  <p class="resource-description">
-                    A national survey of 129 trainees on professional literacy,
-                    engagement, and belonging, plus the on-ramps that could
-                    close the gap.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-08">2026-08</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              <a
-                class="resource-card"
-                href="fellowship-dossier.html"
-                data-card-index="4"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/fellowship-dossier.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Training</p>
-                  <h3>The Fellowship Question</h3>
-                  <p class="resource-description">
-                    Five sections on who runs podiatric fellowships, who audits
-                    them, and why the standardization fight keeps stalling —
-                    with a verdict at the end.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-07">2026-07</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="acgme.html" data-card-index="5"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/acgme.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Accreditation</p>
-                  <h3>Who Gets to Accredit Podiatry?</h3>
-                  <p class="resource-description">
-                    A neutral, both-sides explainer of the debate over moving
-                    podiatric residencies from CPME to ACGME accreditation.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="Sole Intelligence Images/diabetesbill.mp4"
-                data-card-index="6"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/diabeticfootbill.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Video</p>
-                  <h3>The Diabetic Foot Bill — Video</h3>
-                  <p class="resource-description">
-                    A short NotebookLM video on the Diabetic Foot Bill I
-                    advocated for on Capitol Hill.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="one_accreditor.html"
-                data-card-index="7"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/one_accreditor.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Accreditation</p>
-                  <h3>The One Accreditor Question</h3>
-                  <p class="resource-description">
-                    Should podiatric residency move under the ACGME? The honest
-                    answer is a single disagreement that decides everything
-                    else.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="clawback.html" data-card-index="8"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/clawback.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Policy</p>
-                  <h3>The Clawback</h3>
-                  <p class="resource-description">
-                    Podiatry won a pay bump for 2026. A 1989 Medicare
-                    budget-neutrality rule is built to quietly take it back —
-                    and a bipartisan bill wants to loosen the screws.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="corporate.html"
-                data-card-index="9"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/corporate.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>The APMA Corporate Council</h3>
-                  <p class="resource-description">
-                    Six companies just got a seat at the APMA table. Who&#x27;s
-                    in the room, what they sell, and what residents should watch
-                    for.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="fellowship_roi.html"
-                data-card-index="10"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/fellowship_roi.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Training</p>
-                  <h3>Fellowship: Tool or Badge?</h3>
-                  <p class="resource-description">
-                    What r/Podiatry actually thinks about the extra training
-                    year — and the narrow cases where it still pays off.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="ipmic.html" data-card-index="11"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/ipmic.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Licensure</p>
-                  <h3>A Compact of Their Own</h3>
-                  <p class="resource-description">
-                    Podiatry finally gets an interstate licensure compact — and
-                    why the eligibility rules are where the story is.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="one_board.html"
-                data-card-index="12"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/one_board.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Certification</p>
-                  <h3>The One Board Question</h3>
-                  <p class="resource-description">
-                    Two competing boards, fifty years of parallel certification,
-                    a stalled unification effort — and a profession still
-                    divided.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="industry.html" data-card-index="13"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/industry.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Industry</p>
-                  <h3>The Ledger</h3>
-                  <p class="resource-description">
-                    Industry built modern podiatric surgery — and bent it. A
-                    data-first reckoning with partnership and its price.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="skinsubs.html"
-                data-card-index="14"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/skinsubs.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Policy</p>
-                  <h3>The Skin Substitute Debacle</h3>
-                  <p class="resource-description">
-                    A forty-fold spending spike, a billion-dollar fraud
-                    sentence, and the Medicare rate cut that blew up a business
-                    model.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="student_recruitment.html"
-                data-card-index="15"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/student_recruitment.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>The False Tradeoff</h3>
-                  <p class="resource-description">
-                    The recruitment debate assumes quality and quantity are
-                    opposites. They&#x27;re both downstream of the same unsolved
-                    problem.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="e_advocacy.html"
-                data-card-index="16"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/e_advocacy.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Advocacy</p>
-                  <h3>The eAdvocacy Action Center</h3>
-                  <p class="resource-description">
-                    You don&#x27;t have to wait until you&#x27;re an attending
-                    to shape the profession. How residents and students can
-                    weigh in on the policy that defines their future practice.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="warroom.html" data-card-index="17"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/warroom.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Scenario Planning</p>
-                  <h3>War Room: ACGME Scenario Planning</h3>
-                  <p class="resource-description">
-                    A consequence-analysis matrix for the ACGME accreditation
-                    transition, built for podiatric surgery residents.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="twoboards.html"
-                data-card-index="18"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/twoboards.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Certification</p>
-                  <h3>The Two Board Dilemma</h3>
-                  <p class="resource-description">
-                    ABFAS vs. ABPM: how podiatry became one of the only doctoral
-                    professions with two separate certifying boards.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="hod.html" data-card-index="19"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/hod.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Governance</p>
-                  <h3>2026 APMA House of Delegates</h3>
-                  <p class="resource-description">
-                    An official outcomes brief on the 2026 HOD — what passed,
-                    what it means, and why the next generation should care.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="HOD_hx.html" data-card-index="20"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/HOD_hx.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Governance</p>
-                  <h3>30 Years of the House of Delegates</h3>
-                  <p class="resource-description">
-                    100 presidents, five major themes, and the pivotal votes
-                    that shaped APMA governance from 1996 to today.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="crossroads.html"
-                data-card-index="21"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/crossroads.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>Podiatry at a Crossroads</h3>
-                  <p class="resource-description">
-                    Enrollment pressure, board wars, and a credentialing crisis
-                    — what brewed below the surface from 2015 to 2025.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="orgs.html" data-card-index="22"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/orgs.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">History</p>
-                  <h3>AMA · AOA · APMA</h3>
-                  <p class="resource-description">
-                    A triangular history of organized medicine&#x27;s three
-                    houses — and where podiatry fits in the structure.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="sdn.html" data-card-index="23"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/sdn.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Culture</p>
-                  <h3>What SDN Said</h3>
-                  <p class="resource-description">
-                    A decade of anonymous attendings, residents, and pre-pods on
-                    Student Doctor Network — podiatry&#x27;s forum era,
-                    reviewed.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="leave-the-matches-at-home.html"
-                data-card-index="24"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/leave-the-matches-at-home.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>Leave the Matches at Home</h3>
-                  <p class="resource-description">
-                    It&#x27;s harder to build a bridge than to burn one.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-06">2025-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="diabeticfootbillstudents.html"
-                data-card-index="25"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/diabeticfootbillstudents.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>Diabetic Foot Bill - Student Edition</h3>
-                  <p class="resource-description">
-                    Why students should care about advocacy now. An infographic
-                    example of how I use AI to explain complex topics to myself.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-06">2025-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="diabeticfootbillresidents.html"
-                data-card-index="26"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/diabeticfootbill.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>Diabetic Foot Bill - Resident Edition</h3>
-                  <p class="resource-description">
-                    A higher register version for those who are interested. An
-                    example of how you can easily change AI output&#x27;s
-                    intended audience.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-06">2025-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="ao_index.html"
-                data-card-index="27"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/ao.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Profession</p>
-                  <h3>The DPM Comeback</h3>
-                  <p class="resource-description">
-                    A bento-style overview of where podiatry sits today and the
-                    case for what&#x27;s next.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-05">2025-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="podiatry_in_media_index.html"
-                data-card-index="28"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/popmedia.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Culture</p>
-                  <h3>Feet &amp; Film</h3>
-                  <p class="resource-description">
-                    Podiatry on screen — a cultural look at how feet have shown
-                    up in film and what that tells us about the
-                    profession&#x27;s image.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-04">2025-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              >
-            </div>
-            <button class="load-more" data-more="politics-culture" hidden>
-              View all 26 resources <span aria-hidden="true">↓</span>
-            </button>
-          </section>
-          <section
-            class="category-section"
-            id="student-resident"
-            data-category-section="student-resident"
-          >
-            <div class="category-heading">
-              <h2>Student & Resident Education</h2>
-              <span class="category-count">15 resources</span>
-            </div>
-            <p class="category-description">
-              Boards, rotations, research, surgical prep, and the rest of the
-              training years, distilled into things you can actually use.
-            </p>
-            <div class="resource-grid" data-category="student-resident">
-              <a
-                class="resource-card"
-                href="Dunning_krueger.html"
-                data-card-index="0"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/Dunning_krueger.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Culture</p>
-                  <h3>The Chief Summit</h3>
-                  <p class="resource-description">
-                    Chief year feels like mastery. Plotted against the
-                    Dunning-Kruger curve it is a false peak — and the training
-                    system pulls the guardrails exactly when confidence crests.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-09">2026-09</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="fellowship-database.html"
-                data-card-index="1"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/fellowship-database.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Living Database</p>
-                  <h3>The Fellowship Database</h3>
-                  <p class="resource-description">
-                    Every podiatric fellowship verifiable against a primary
-                    source, sorted into five tiers — because the tier tells you
-                    who audits the program, if anyone does.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-08">2026-08</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="fellowship-map.html"
-                data-card-index="2"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/fellowship-map.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Geographic View</p>
-                  <h3>The Fellowship Map</h3>
-                  <p class="resource-description">
-                    Ninety verified programs placed by city — and the 24 states
-                    with nothing listed. Same five tiers as the database, so a
-                    pin and a row mean the same thing.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-08">2026-08</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="feedback_is_a_gift.html"
-                data-card-index="3"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/feedback_is_a_gift.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Culture</p>
-                  <h3>Feedback is a Gift</h3>
-                  <p class="resource-description">
-                    The days I learn the most are the days somebody tells me
-                    exactly what I did wrong.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-07">2026-07</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="july_effect.html"
-                data-card-index="4"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/july_effect.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">CULTURAL CONDEMNATION</p>
-                  <h3>July 1 is the Best Day to Come to the Hospital</h3>
-                  <p class="resource-description">
-                    The new doctors just started. The data says no one dies more
-                    in July. The joke we tell new doctors still does damage.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-07">2026-07</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="2ndmpj.html" data-card-index="5"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/2ndmpj.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Surgical Atlas</p>
-                  <h3>The Second MTPJ Problem</h3>
-                  <p class="resource-description">
-                    A surgical-atlas teaching brief on the lesser MTPJ — from
-                    cutting it out to saving it.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-06">2026-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="microfx.html" data-card-index="6"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/microfx.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Surgical Pearls</p>
-                  <h3>How Deep Should You Microfracture?</h3>
-                  <p class="resource-description">
-                    What the literature actually says about awl depth, plate
-                    violation, and when to escalate.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="tmt_slippage.html"
-                data-card-index="7"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/tmt_slippage.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Classroom Notes</p>
-                  <h3>TMT Slippage</h3>
-                  <p class="resource-description">
-                    Classroom notes on distal osteotomy failure modes — the
-                    post-op subluxation nobody named until recently.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="dmmo.html" data-card-index="8"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/dmmo.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Surgical Technique</p>
-                  <h3>The Quiet Rise of DMMO</h3>
-                  <p class="resource-description">
-                    A burr, no fixation, weight-bearing on day one. How one
-                    minimally invasive osteotomy reshaped the metatarsalgia
-                    conversation.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-05">2026-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="plating.html" data-card-index="9"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/plating.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Field Notes</p>
-                  <h3>Plate Function: Start With the Force</h3>
-                  <p class="resource-description">
-                    The plate isn&#x27;t the construct — the force it
-                    neutralizes is. Four fixation modes, matched to the failure
-                    pattern.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a class="resource-card" href="lapidus.html" data-card-index="10"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/lapidus.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Surgical Atlas</p>
-                  <h3>The Lapidus Procedure</h3>
-                  <p class="resource-description">
-                    First-ray stabilization by arthrodesis of the first TMT
-                    joint — indications, technique, and correction principles.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="apma_history.html"
-                data-card-index="11"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/apma_history.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">History</p>
-                  <h3>History of the APMA</h3>
-                  <p class="resource-description">
-                    A century of standing on its own two feet — the
-                    organizational story of American podiatry, 1895 to today.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2026-04">2026-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="appendix_s.html"
-                data-card-index="12"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/appendix_s.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Timeline</p>
-                  <h3>CPT Appendix S</h3>
-                  <p class="resource-description">AI as a billable service</p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-06">2025-06</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="posterolateral_ocd.html"
-                data-card-index="13"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/posterolateral_ocd.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Timeline</p>
-                  <h3>Posterolateral Talus OCDs</h3>
-                  <p class="resource-description">
-                    Very rare - often asymptomatic. But if it&#x27;s
-                    not...surgical approach is tricky.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-05">2025-05</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              ><a
-                class="resource-card"
-                href="history_index.html"
-                data-card-index="14"
-                ><div class="resource-image">
-                  <img
-                    src="assets/thumbnails/history.webp"
-                    alt=""
-                    width="640"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="resource-copy">
-                  <p class="resource-kicker">Timeline</p>
-                  <h3>History of Podiatry</h3>
-                  <p class="resource-description">
-                    A visual walk through where the profession came from and how
-                    it grew into what it is today.
-                  </p>
-                  <div class="resource-bottom">
-                    <time datetime="2025-04">2025-04</time
-                    ><span>Explore <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div></a
-              >
-            </div>
-            <button class="load-more" data-more="student-resident" hidden>
-              View all 15 resources <span aria-hidden="true">↓</span>
-            </button>
-          </section>
-          <div class="empty-state" hidden>
-            <h3>No matches yet.</h3>
-            <p>Try another topic or browse the full collection.</p>
-            <button class="button button-dark" id="clear-search">
-              Show all resources
-            </button>
           </div>
         </div>
       </section>
-      <section class="author-teaser">
-        <div class="author-teaser-photo">
-          <img
-            src="assets/images/peter-sorensen.webp"
-            width="772"
-            height="953"
-            loading="lazy"
-            alt="Peter Sorensen, DPM, MHA"
-          />
+
+      <section class="section" id="tutorials" aria-labelledby="tutorials-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 · AI tutorials</p>
+              <h2 class="display" id="tutorials-title">Build your own<br /><span class="outline">tools, too.</span></h2>
+            </div>
+            <p class="lead" data-rise>Step-by-step walkthroughs you can copy on Monday. No code required, and no patient information, ever.</p>
+          </div>
+
+          <div class="tutorial-feature">
+            <div class="video-frame" data-rise>
+              <span class="pill video-tag">New · 96 sec</span>
+              <video src="assets/video/widget-how-to.mp4" poster="assets/video/widget-how-to-poster.jpg" muted loop playsinline controls preload="none" data-autoplay width="720" height="900" aria-label="Video: build your own iPhone widget with Claude, in five steps"></video>
+            </div>
+            <div data-rise>
+              <p class="eyebrow">Tutorial</p>
+              <h3>Build your own iPhone widget with Claude.</h3>
+              <p class="lead">Five steps, zero code. I built a daily foot-and-ankle literature feed, a residency countdown and a pre-op card, each from one sentence.</p>
+              <ol class="steps">
+                <li><span><strong>Ask in one line.</strong> "A widget that brings me the latest literature published daily."</span></li>
+                <li><span><strong>Pick a look.</strong> Ask for options, or say what to change.</span></li>
+                <li><span><strong>It tests itself.</strong> Claude checks every size and dark mode, then posts a card in your chat.</span></li>
+                <li><span><strong>Open it on your iPhone.</strong> Tap the card in the Claude app and allow access if asked.</span></li>
+                <li><span><strong>Add it.</strong> Hold the Home Screen, tap Edit, then Add Widget, and choose Claude.</span></li>
+              </ol>
+              <p class="note"><strong>One rule:</strong> keep PHI off it. Anyone who picks up your phone can read your Lock Screen.</p>
+            </div>
+          </div>
         </div>
-        <div class="author-teaser-copy">
-          <p class="eyebrow">The person behind the platform</p>
-          <h2 data-reveal>IN THE CLINIC.<br />IN YOUR CORNER.</h2>
-          <p>
-            Peter Sorensen, DPM, MHA. Podiatry resident, educator, and builder,
-            focused on helping the next generation navigate medicine with more
-            clarity and less friction.
-          </p>
-          <a class="button button-dark" href="about.html"
-            >Meet Peter <span aria-hidden="true">↗</span></a
-          >
+        <div class="wrap"><div class="marquee" id="marquee" aria-hidden="true"></div></div>
+        <div class="wrap">
+          <div class="card-grid" data-catalog="ai-tutorials" data-exclude="AI-Board-Study.html" data-big-first></div>
+          <p class="more-link" data-rise><a class="btn btn-ghost" href="ai-tutorials.html">All AI pieces on the GuideWire <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
-      <section
-        id="instagram"
-        class="instagram-feature"
-        aria-labelledby="instagram-title"
-      >
-        <div class="container instagram-feature-grid">
-          <div class="instagram-feature-copy" data-reveal>
-            <p class="eyebrow">Short-form field notes</p>
-            <h2 id="instagram-title">MORE OF THE WORK.<br />MORE OFTEN.</h2>
-            <p>
-              Visual explainers, surgical teaching, professional commentary,
-              and the ideas taking shape between longer articles.
-            </p>
-            <a
-              class="instagram-handle"
-              href="https://www.instagram.com/dr.peter.sorensen/"
-              target="_blank"
-              rel="noreferrer"
-              ><span>@dr.peter.sorensen</span
-              ><span aria-hidden="true">↗</span></a
-            >
+
+      <section class="section gw" id="guidewire" aria-labelledby="gw-title">
+        <div class="wrap">
+          <p class="eyebrow">04 · The editorial arm</p>
+          <h2 class="display gw-title" id="gw-title">The <span class="outline">Guide</span>Wire.</h2>
+          <div class="cinema">
+            <video src="assets/video/guidewire-sting.mp4" poster="assets/video/guidewire-sting-poster.jpg" muted loop playsinline preload="none" data-autoplay aria-label="The GuideWire brand sting"></video>
+            <div class="cinema-copy">
+              <p>Long-form writing and visual explainers on the profession: the politics, the culture and the clinical education residents actually need.</p>
+              <a class="btn btn-primary" href="guidewire.html">Read The GuideWire <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
-          <a
-            class="instagram-feature-feed"
-            href="https://www.instagram.com/dr.peter.sorensen/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Follow Dr. Peter Sorensen on Instagram"
-            data-reveal
-          >
-            <figure>
-              <img
-                src="assets/thumbnails/2ndmpj.webp"
-                alt="Second MTPJ surgical teaching graphic"
-                width="640"
-                height="400"
-                loading="lazy"
-              />
-            </figure>
-            <figure>
-              <img
-                src="assets/thumbnails/one_accreditor.webp"
-                alt="Podiatry accreditation explainer graphic"
-                width="640"
-                height="400"
-                loading="lazy"
-              />
-            </figure>
-            <figure>
-              <img
-                src="assets/thumbnails/boardstudy.webp"
-                alt="AI-powered board study guide graphic"
-                width="640"
-                height="400"
-                loading="lazy"
-              />
-            </figure>
-          </a>
+          <div class="door-grid">
+            <a class="door" href="politics-culture.html" data-rise>
+              <img src="assets/thumbnails/hod.webp" alt="" loading="lazy" />
+              <span class="go" aria-hidden="true">→</span>
+              <span class="count"><span data-count="politics-culture">29</span> pieces</span>
+              <h3>Politics &amp; Culture</h3>
+              <p>Boards, accreditation, Medicare, advocacy and where the profession is headed.</p>
+            </a>
+            <a class="door" href="education.html" data-rise>
+              <img src="assets/thumbnails/lapidus.webp" alt="" loading="lazy" />
+              <span class="go" aria-hidden="true">→</span>
+              <span class="count"><span data-count="student-resident">15</span> pieces</span>
+              <h3>Student &amp; Resident Education</h3>
+              <p>Surgical teaching, history and the skills nobody hands you in training.</p>
+            </a>
+            <a class="door" href="https://substack.com/@petersorensendpm" target="_blank" rel="noreferrer" data-rise>
+              <img src="assets/thumbnails/aipodmed.webp" alt="" loading="lazy" />
+              <span class="go" aria-hidden="true">↗</span>
+              <span class="count">Newsletter</span>
+              <h3>Substack</h3>
+              <p>New pieces publish here first. Subscribe and get them in your inbox.</p>
+            </a>
+          </div>
         </div>
       </section>
-      <section id="substack" class="substack-section">
-        <div class="container">
-          <h2 data-reveal>KEEP THE<br />IDEAS COMING.</h2>
-          <div class="substack-intro">
-            <p>
-              Short, practical posts on putting AI to work in podiatry training.
-              The Substack is where new content gets published first.
-            </p>
-            <a
-              class="button button-primary"
-              href="https://substack.com/@petersorensendpm"
-              target="_blank"
-              rel="noreferrer"
-              >Subscribe to the Substack <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div id="substack-posts" class="post-grid">
-            <article class="post-card">
-              <p class="post-meta">From the Substack</p>
-              <h3>Learn how to actually use AI in your day.</h3>
-              <p>
-                Practical thoughts, tips, and tools for podiatry students and
-                residents.
-              </p>
-              <a
-                href="https://substack.com/@petersorensendpm"
-                target="_blank"
-                rel="noreferrer"
-                >Read the latest writing ↗</a
-              >
-            </article>
+
+      <section class="section" aria-labelledby="about-title">
+        <div class="wrap about-strip">
+          <div class="about-photo" data-rise><img src="assets/images/peter-sorensen.webp" width="772" height="953" alt="Peter Sorensen, DPM, MHA" loading="lazy" /></div>
+          <div data-rise>
+            <p class="eyebrow">05 · Who builds this</p>
+            <h2 class="display" id="about-title">A resident who<br /><span class="outline">builds his own tools.</span></h2>
+            <p>Peter Sorensen, DPM, MHA, is a senior podiatric surgery resident, educator and the founder of Sole Intelligence LLC. Award-winning AI research, national lectures and a steady stream of tools, all aimed at the same goal: less friction for the people practicing medicine.</p>
+            <a class="btn btn-ghost" href="about.html">Meet Peter <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/dr.peter.sorensen/" target="_blank" rel="noreferrer">Follow on Instagram <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-top container">
-        <div class="footer-brand-panel">
-          <img
-            src="Sole Intelligence Images/logogw.png"
-            alt="The GuideWire logo"
-            width="150"
-            height="150"
-            loading="lazy"
-          />
-          <p>Practical AI for podiatry<br />students and residents.</p>
-        </div>
-        <div class="footer-nav-panel">
-          <p class="footer-invite">
-            Keep your curiosity.<br /><strong>Find your next step.</strong>
-          </p>
-          <div class="footer-links">
-            <a href="index.html#ai-tutorials">AI Tutorials</a
-            ><a href="index.html#politics-culture">Politics &amp; Culture</a
-            ><a href="index.html#student-resident">Education</a
-            ><a
-              href="https://www.instagram.com/dr.peter.sorensen/"
-              target="_blank"
-              rel="noreferrer"
-              >Instagram ↗</a
-            ><a href="about.html">About</a
-            ><a href="about.html#contact">Contact</a
-            ><a
-              href="https://substack.com/@petersorensendpm"
-              target="_blank"
-              rel="noreferrer"
-              >Substack ↗</a
-            >
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand"><img src="assets/images/guidewire-mark.webp" width="38" height="38" alt="" /><span><span class="brand-name">Sole Intelligence</span><span class="brand-sub">Sole Intelligence LLC</span></span></a>
+            <p class="footer-mission">Freeing physicians from the clerical weight of modern healthcare. AI that works for doctors, so doctors can work for patients.</p>
+          </div>
+          <div>
+            <h4>Tools</h4>
+            <ul>
+              <li><a href="tools/codewire/index.html">CodeWire</a></li>
+              <li><a href="fellowship-map.html">Fellowship Map</a></li>
+              <li><a href="ai-tutorials.html">AI Tutorials</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>The GuideWire</h4>
+            <ul>
+              <li><a href="guidewire.html">All writing</a></li>
+              <li><a href="politics-culture.html">Politics &amp; Culture</a></li>
+              <li><a href="education.html">Student &amp; Resident Education</a></li>
+              <li><a href="https://substack.com/@petersorensendpm" target="_blank" rel="noreferrer">Substack ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="about.html">About Peter</a></li>
+              <li><a href="about.html#contact">Contact</a></li>
+              <li><a href="https://www.instagram.com/dr.peter.sorensen/" target="_blank" rel="noreferrer">Instagram ↗</a></li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div class="container">
-        <button class="appearance-toggle" type="button" hidden>
-          Appearance: <span>System</span>
-        </button>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true">THE GUIDEWIRE</div>
-      <div class="legal container">
-        <p>
-          Disclaimer: All views, opinions, and commentary on this website are
-          the author's own and are provided for educational and informational
-          purposes only.
-        </p>
-        <a href="#top" class="back-top">Back to top ↑</a>
+        <div class="footer-word" aria-hidden="true">Sole Intelligence</div>
+        <div class="legal">
+          <p>© <span id="year">2026</span> Sole Intelligence LLC. Educational tools and commentary; not medical, legal or billing advice. Views are the author's own.</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   </body>

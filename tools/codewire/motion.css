@@ -1,0 +1,28 @@
+/* CodeWire micro-motion (paired with motion.js). Arcade-style presses: buttons sink into their shadow. */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1)}
+.motion .m-in{animation:m-in .38s var(--out) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes m-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.motion .art{animation:art-in .6s var(--spring) both}
+@keyframes art-in{from{opacity:0;transform:rotate(-3deg) scale(.92)}to{opacity:1;transform:rotate(1.4deg)}}
+.motion .ribbon{animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-3.5deg)}}
+/* press: sink into the hard shadow */
+.motion :is(.btn,.row,.tile,.iconbtn,.lesson-foot a,.seg,.field){transition:transform .12s ease,box-shadow .12s ease,background-color .15s}
+.motion :is(.btn:not(.quiet),.row,.tile,.iconbtn,.lesson-foot a):active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.motion :is(.choice,.chip,.trow,.seg>*){transition:transform .3s var(--spring),background-color .15s}
+.motion :is(.choice:not(:disabled),.chip,.trow):active{transform:scale(.97);transition-duration:.06s}
+.motion :is(.chip,.seg>*)[aria-pressed=true]{animation:pop .3s var(--spring)}
+@keyframes pop{0%{transform:scale(.9)}100%{transform:none}}
+.motion .choice.correct{animation:correct .5s var(--spring)}
+@keyframes correct{0%{transform:scale(.97)}50%{transform:scale(1.03)}100%{transform:none}}
+.motion .choice.incorrect{animation:shake .4s ease}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.motion .feedback,.motion .result:not(.wait){animation:m-in .38s var(--out) both}
+.motion .lights i.now{animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.35}}
+.motion .tabbar a{transition:background-color .2s,color .2s}
+.motion #main>*{animation:page-in .3s var(--out) both}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.motion .meter i{transition:width 1s var(--out) .15s}
+.no-motion *,.no-motion *:before,.no-motion *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

@@ -464,3 +464,16 @@ Vercel config (a `vercel.json` redirect was tried and removed).
 - `the_bomb_and_the_model.html` and `nuclear.html` are now redirect stubs to `/the-bomb-and-the-model`,
   so links shared before today still work.
 - Cover and thumbnail images keep their underscore names (not visible in any shared link).
+
+## Pull-quote first words hidden on mobile (2026-12-17)
+
+On phones, the first pull quote on The Bomb & The Model read "...ech executives" instead of "U.S.
+tech executives". There was no drop cap: the big red quotation mark (`.pull-quote::before`) sits
+in an opaque parchment box that hangs 70px below the top rule, and the quote text started only 40px
+down, so the box covered the start of the first line whenever it began near the left edge.
+
+Fix in `the-bomb-and-the-model/index.html`: `.pull-quote` top padding 40px -> 84px, so the text
+always starts below the box. Applies to both pull quotes on the page, desktop and mobile. Checked
+with headless Chrome at a 390px-wide phone viewport, before and after. The move into the
+`the-bomb-and-the-model/` folder broke nothing: the page has no relative asset paths (fonts load
+from Google Fonts, images use absolute URLs).

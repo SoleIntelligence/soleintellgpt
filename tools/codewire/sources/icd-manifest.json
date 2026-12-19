@@ -1,0 +1,14 @@
+{
+  "publisher": "CMS / NCHS",
+  "release": "FY 2027, October 1, 2026",
+  "source_url": "https://www.cms.gov/files/zip/2027-code-descriptions-tabular-order.zip",
+  "retrieved": "2026-10-14",
+  "encounter_start": "2026-10-01",
+  "encounter_end": "2027-09-30",
+  "archive_sha256": "91c6c9d1117764ce72375a0f3a5493b1725dafbc1ab283b55799076c9e194965",
+  "member": "Code Descriptions/icd10cm_codes_2027.txt",
+  "member_sha256": "3c0583a38ee0e848f7dc0ac8ce88e8f001bbba8c6385ed825d44d46f6e5297c9",
+  "count": 74879,
+  "transformation": "Add decimal after third character; retain full description. Complete codes only.",
+  "limitations": "Descriptions only; no Index, Tabular notes, sequencing, coverage or automatic release updates."
+}

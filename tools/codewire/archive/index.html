@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c10" />
+  <meta name="description" content="PodCode — podiatry ICD-10 / CPT / HCPCS billing quick-reference. A GuideWire utility The Guidewire archive." />
+  <title>PodCode — Podiatry Billing Reference · The GuideWire</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070c10'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%234fd6d1' font-family='monospace' font-weight='bold'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<aside style="padding:20px;background:#532c20;color:#fff;font:15px/1.6 sans-serif"><strong>Unreviewed legacy reference.</strong> This archived app contains outdated diagnosis shortcuts and unaudited billing notes. It is not the educational edition. <a href="../index.html" style="color:white;text-decoration:underline;display:block;margin-top:8px">Return to CodeWire Education →</a></aside>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="pc-container">
+
+    <header class="pc-header reveal" style="--d:0s">
+      <p class="eyebrow">GuideWire Utility</p>
+      <div class="pc-lockup">
+        <h1 class="pc-title">Code<span class="pc-title-accent">Wire</span></h1>
+        <p class="pc-kicker">Podiatry billing quick&#8209;reference &middot; The Guidewire archive</p>
+      </div>
+      <p class="pc-lede">Search by condition, code, or plain-English keyword (&ldquo;bunion&rdquo;, &ldquo;ingrown&rdquo;, &ldquo;DFU&rdquo;). Click any code to copy it. Star a code to pin it — pins survive reloads.</p>
+    </header>
+
+    <div class="pc-search-wrap reveal" style="--d:.08s">
+      <svg class="pc-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="pc-search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search codes, conditions, keywords&hellip;" aria-label="Search codes, conditions, keywords" />
+      <kbd class="pc-slash-hint" aria-hidden="true">/</kbd>
+    </div>
+
+    <div id="pc-pinned" class="reveal" style="--d:.14s"></div>
+
+    <nav id="pc-tabs" class="pc-tabs reveal" style="--d:.2s" aria-label="Reference sections"></nav>
+
+    <div id="pc-cats" class="pc-cats"></div>
+
+    <section id="pc-panel" class="bezel pc-panel reveal" style="--d:.26s">
+      <div id="pc-list" class="bezel-core pc-list" aria-live="polite"></div>
+    </section>
+
+    <footer class="pc-footer reveal" style="--d:.32s">
+      <p>Reference tool only — verify against current-year ICD-10-CM, CPT&reg;, and payer policy before submitting claims. CPT&reg; is a registered trademark of the American Medical Association; descriptions here are paraphrased summaries, not official descriptors. E/M levels computed per 2021+ AMA MDM guidelines — final code selection is the clinician&rsquo;s responsibility.</p>
+      <p class="pc-footer-brand">The GuideWire &middot; The Guidewire archive</p>
+    </footer>
+
+  </main>
+
+  <div id="pc-toast" class="pc-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
