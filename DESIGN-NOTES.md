@@ -490,3 +490,7 @@ page has no relative asset paths. The article text is unchanged.
   page's own masthead, headline and standfirst. Thumbnail `assets/thumbnails/oppenheimers.webp`, 960x600;
   added to `manifest.js`.
 - `about.html` loads `infographics.js?v=20261223a`.
+
+Update, same day: Peter moved the article to the main folder as `oppenheimers.html`, alongside the other
+pages. `oppenheimers/index.html` is now a small forwarding page (with link-preview tags) so
+`/oppenheimers` still opens it; keep that folder. Card, canonical and `og:url` point to `oppenheimers.html`.
