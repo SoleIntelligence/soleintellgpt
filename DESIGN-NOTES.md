@@ -491,6 +491,6 @@ page has no relative asset paths. The article text is unchanged.
   added to `manifest.js`.
 - `about.html` loads `infographics.js?v=20261223a`.
 
-Update, same day: Peter moved the article to the main folder as `oppenheimers.html`, alongside the other
-pages. `oppenheimers/index.html` is now a small forwarding page (with link-preview tags) so
-`/oppenheimers` still opens it; keep that folder. Card, canonical and `og:url` point to `oppenheimers.html`.
+Final setup, same day: Peter wants the address to stay `/oppenheimers` with no `.html`. The article is
+`oppenheimers/index.html`; `oppenheimers.html` in the main folder only forwards to it, because that
+address was live briefly. Keep both. Card, canonical and `og:url` use `/oppenheimers`.

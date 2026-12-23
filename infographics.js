@@ -374,7 +374,7 @@ window.INFOGRAPHICS = [
     description: "Physicians should help decide how their hospitals use AI before a contract is signed.",
     kicker: "Clinical Commentary",
     category: "politics-culture",
-    url: "oppenheimers.html",
+    url: "oppenheimers",
     date: "2026-12-23",
     thumbnail: "Sole Intelligence Images/oppenheimers.png"
   },
