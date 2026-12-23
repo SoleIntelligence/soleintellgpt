@@ -370,6 +370,15 @@ window.INFOGRAPHICS = [
     thumbnail: "Sole Intelligence Images/sdn.png"
   },
   {
+    title: "You are the Oppenheimers now",
+    description: "Physicians should help decide how their hospitals use AI before a contract is signed.",
+    kicker: "Clinical Commentary",
+    category: "politics-culture",
+    url: "oppenheimers",
+    date: "2026-12-23",
+    thumbnail: "Sole Intelligence Images/oppenheimers.png"
+  },
+  {
     title: "The Bomb & The Model",
     description: "Reissued with a new Dispatch: how the rhetoric and existential stakes of the nuclear arms race have been inherited, and mutated, by the race to build frontier AI.",
     kicker: "Cultural Dossier",

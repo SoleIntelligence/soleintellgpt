@@ -477,3 +477,16 @@ always starts below the box. Applies to both pull quotes on the page, desktop an
 with headless Chrome at a 390px-wide phone viewport, before and after. The move into the
 `the-bomb-and-the-model/` folder broke nothing: the page has no relative asset paths (fonts load
 from Google Fonts, images use absolute URLs).
+
+## You are the Oppenheimers now (2026-12-23)
+
+Follow-up to The Bomb & The Model, supplied by Peter as `you-are-the-oppenheimers-now.html`. Moved to
+`oppenheimers/index.html` so it opens at `/oppenheimers` (same folder approach, no Vercel config). The
+page has no relative asset paths. The article text is unchanged.
+
+- Added author, canonical, Open Graph and Twitter tags; the masthead wordmark now links home.
+- Catalogued in `infographics.js` under `politics-culture`, kicker "Clinical Commentary", date `2026-12-23`.
+- No cover was supplied, so `Sole Intelligence Images/oppenheimers.png` (1600x1000) was rendered from the
+  page's own masthead, headline and standfirst. Thumbnail `assets/thumbnails/oppenheimers.webp`, 960x600;
+  added to `manifest.js`.
+- `about.html` loads `infographics.js?v=20261223a`.

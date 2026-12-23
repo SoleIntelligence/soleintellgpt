@@ -43,6 +43,7 @@ window.GUIDEWIRE_THUMBNAILS = {
   "Sole Intelligence Images/nuclear.png": "assets/thumbnails/nuclear.webp",
   "Sole Intelligence Images/one_accreditor.png": "assets/thumbnails/one_accreditor.webp",
   "Sole Intelligence Images/one_board.png": "assets/thumbnails/one_board.webp",
+  "Sole Intelligence Images/oppenheimers.png": "assets/thumbnails/oppenheimers.webp",
   "Sole Intelligence Images/orgs.png": "assets/thumbnails/orgs.webp",
   "Sole Intelligence Images/plating.png": "assets/thumbnails/plating.webp",
   "Sole Intelligence Images/popmedia.png": "assets/thumbnails/popmedia.webp",
