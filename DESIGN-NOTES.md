@@ -512,3 +512,8 @@ as `/oppenheimers`, no Vercel config). Keep `share.png` beside it; it is the lin
 - Images rendered from the page itself with six rooms lit: `assets/images/tools/night-rounds.webp`
   (panel), `Sole Intelligence Images/night-rounds.png` (cover), `assets/thumbnails/night-rounds.webp`.
 - `about.html` loads `infographics.js?v=20261224a`.
+
+Fix, same day: after opening a room and going back, the top of the building was cut off until a reload.
+The page scrolls back to the room you left, and that also scrolled the building section inside its own
+frame (`#map`, `overflow: hidden`), where a reader can't scroll it back. `#map` now uses
+`overflow: clip`, which can't be scrolled.
