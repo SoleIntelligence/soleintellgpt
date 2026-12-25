@@ -549,5 +549,14 @@ window.INFOGRAPHICS = [
     url: "AI-Board-Study.html",
     date: "2026-12-05",
     thumbnail: "Sole Intelligence Images/AI-Board-Study.png"
+  },
+  {
+    title: "Night Rounds: AI for Residents",
+    description: "Ten short, interactive lessons on using AI in residency. Pick a room, learn one workflow, and leave with a prompt you can copy.",
+    kicker: "Interactive",
+    category: "ai-tutorials",
+    url: "night-rounds",
+    date: "2026-12-24",
+    thumbnail: "Sole Intelligence Images/night-rounds.png"
   }
 ]

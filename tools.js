@@ -30,14 +30,15 @@ window.SI_TOOLS = [
     layout: "phone"
   },
   {
-    name: "The Fellowship Map",
-    tagline: "Every verified program, on one map.",
+    name: "Night Rounds",
+    tagline: "AI for residents, one room at a time.",
     description:
-      "90 verified podiatric fellowship programs by city and verification tier. See where opportunities cluster and where the gaps are.",
-    url: "fellowship-map.html",
+      "Ten short, interactive lessons on using AI in residency, whatever your specialty. Pick a room in the hospital, learn one workflow, and leave with a prompt for your next shift.",
+    url: "night-rounds",
     status: "live",
-    audience: "Students · Residents",
-    image: "assets/thumbnails/fellowship-map.webp"
+    audience: "Residents · Any specialty",
+    image: "assets/images/tools/night-rounds.webp",
+    points: ["10 short lessons", "Prompts you can copy", "Progress saved on your device"]
   },
   {
     name: "Board Study System",

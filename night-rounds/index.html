@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night rounds: AI for residents | The Guidewire</title>
+<meta name="description" content="Ten short, interactive lessons on using AI in residency, each with a prompt you can copy."><meta name="author" content="Peter Sorensen, DPM"><link rel="canonical" href="https://soleintell.com/night-rounds/">
+<meta property="og:type" content="website"><meta property="og:title" content="Night rounds: AI for residents"><meta property="og:description" content="Ten short, interactive lessons on using AI in residency, each with a prompt you can copy."><meta property="og:url" content="https://soleintell.com/night-rounds/"><meta property="og:image" content="https://soleintell.com/night-rounds/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b2740">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet"><style>[hidden]{display:none!important}</style><style>:root{color-scheme:light;--ink:#14263a;--brick:#cf5743;--brickd:#a63f33;--slab:#ffe6c7;--night:#0b2740;--p:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,.sign{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(23px,2.6vw,32px)}h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffd54a;outline-offset:3px;border-radius:4px}
+.in{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(36px,5vw,68px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:#ffd54a;color:#14263a;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#ffe27d}.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+
+/* building */
+#map{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(#0a2239,#123f5a 55%,#23707c)}
+.dawn{position:absolute;inset:0;z-index:-3;background:linear-gradient(#17608c,#27789b 52%,#f7a98a 80%,#ffd993);opacity:var(--p);transition:opacity 1.6s}
+.sky{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.sky svg{position:absolute}
+.stars{inset:0;width:100%;height:100%;opacity:calc(1 - var(--p));transition:opacity 1.6s}
+.moon{width:clamp(60px,9vw,120px);right:5%;top:calc(3% + var(--p)*60%);opacity:calc(1 - var(--p)*1.1);transition:top 1.6s,opacity 1.6s}
+.sun{width:clamp(180px,26vw,340px);left:2%;bottom:calc(-34% + var(--p)*44%);opacity:var(--p);transition:bottom 1.8s,opacity 1.6s}
+.city{left:0;bottom:70px;width:100%;height:min(38%,420px)}
+.mapin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);padding-top:clamp(28px,4vw,54px)}
+.intro{display:grid;gap:20px;align-content:start;padding-top:clamp(0px,5vw,60px)}
+.intro p{font-size:18px;max-width:34em}.brand{font-weight:700;text-decoration:none}.brand:hover{text-decoration:underline}
+.meter{display:flex;gap:7px;flex-wrap:wrap}.meter i{width:17px;height:24px;border-radius:3px;background:#07182a;box-shadow:inset 0 0 0 2px #ffffff55;transition:background .5s}.meter i.on{background:#ffd54a;box-shadow:0 0 12px #ffd54a99}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.reset{background:#0b2740cc;border:0;border-radius:8px;padding:10px 14px;min-height:44px;text-decoration:underline;cursor:pointer;justify-self:start}
+.bld{position:relative;align-self:end}
+.house{position:relative;display:grid;grid-template-columns:clamp(26px,5vw,50px) repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:8px;padding:10px 10px 0;background:var(--brick);border-top:12px solid var(--slab);box-shadow:inset -14px 0 0 var(--brickd)}
+.shaft{grid-column:1;grid-row:1/4;background:#3a1f2a;position:relative;overflow:hidden}
+.shaft::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#8d6a6a}
+.car{position:absolute;left:3px;right:3px;top:0;height:clamp(40px,6vw,64px);border-radius:3px;background:linear-gradient(90deg,#ffe9b0 48%,#7a5a3a 48% 52%,#ffe9b0 52%);border:3px solid #d8dfe3;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.room{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--slab);cursor:pointer}
+.room svg,.art svg{display:block;width:100%;height:auto}
+.room b{display:block;padding:7px 9px 0;font-size:15px;line-height:1.2}.room span{display:block;padding:1px 9px 9px;font-size:14px;line-height:1.25}
+.room:hover,.room:focus-visible{background:#fff}
+.dim{fill:#0d1f3f;opacity:.66;transition:opacity .9s}.cone{opacity:0;transition:opacity .9s}.bulb{fill:#6f7c8c;transition:fill .9s}
+.lit .dim{opacity:0}.lit .cone{opacity:.24}.lit .bulb{fill:#fff3b0}
+.room:hover .dim{opacity:.3}.room.lit:hover .dim{opacity:0}
+.res{display:none}.here .res,.art .res{display:block}
+#r-roof{background:none;color:#fff;position:relative;display:block;margin-inline:0}
+#r-roof b,#r-roof span{position:absolute;left:0;background:var(--ink)}#r-roof b{bottom:38px;border-radius:5px 5px 5px 0;padding:6px 10px 3px}#r-roof span{bottom:14px;border-radius:0 0 5px 0;padding:1px 10px 7px}
+#r-roof svg{overflow:visible}
+.street{height:78px;margin-top:-1px;position:relative;background:#1b2b3c;border-top:12px solid #8fa0a8}
+.street svg{position:absolute;bottom:22px;left:6%;width:clamp(100px,14vw,170px)}
+.win{background:#ffd54a;color:var(--ink);padding:14px 18px;border-radius:10px;font-weight:700}
+
+/* lesson */
+#lesson{background:var(--c)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:22px}
+.top a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding-top:18px}.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero .t{display:grid;gap:18px}.hero p{font-size:19px;max-width:32em}
+.art{border:12px solid var(--brick);border-top-color:var(--slab);border-bottom-color:var(--slab);background:var(--c);overflow:hidden}
+.art.sky10{background:linear-gradient(#17608c,#f7a98a)}
+.white{background:#fff}.deep{background:color-mix(in srgb,var(--c) 82%,#14263a)}
+ol.steps{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:26px}
+.steps li{counter-increment:s}.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);font:22px/1 "Dela Gothic One",sans-serif;margin-bottom:12px}
+.steps p,.two li{margin-top:5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tabs button{min-height:46px;padding:8px 18px;border:0;border-radius:10px 10px 0 0;background:#ffffff80;cursor:pointer;font-weight:700}.tabs button[aria-pressed=true]{background:#fff}
+.board{background:#fff;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,3vw,44px);border-radius:0 12px 12px 12px}
+.board form{display:grid;gap:15px;align-content:start}
+label{display:grid;gap:5px;font-weight:700}
+input,select,textarea{width:100%;font-size:16px;font-weight:400;padding:11px 12px;border:2px solid #7c8a97;border-radius:8px;background:#fff;min-height:46px}
+input::-webkit-calendar-picker-indicator{display:none!important}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:3px solid var(--c)}
+.paper{display:flex;flex-direction:column;gap:14px}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,var(--c) 24%,#fff);padding:18px 20px;border-radius:8px;font-size:16px;flex:1}
+.out mark{background:var(--c);color:inherit;border-radius:3px;padding:0 3px}.out i{font-style:normal;color:#56606b;border-bottom:2px dashed #7c8a97}
+.small{font-size:15px}.warn{background:#ffd54a;padding:10px 14px;border-radius:8px;font-size:15px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}.two ul{margin:14px 0 0;padding:0;list-style:none}.two li{padding:14px 0;border-top:2px solid #14263a33}
+.x{display:grid;gap:22px;margin-top:22px}
+.ba{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.ba>div{padding:20px;border-radius:8px;background:#eef1f3}.ba>div+div{background:var(--c)}.ba p{margin-top:8px}.ba mark{background:#fff;padding:0 4px;border-radius:3px;color:inherit}
+.bar{display:flex;gap:4px}.bar div{background:var(--c);padding:14px 12px;border-radius:6px;flex:var(--w) 1 0}.bar b{display:block}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:2px solid #14263a22;vertical-align:top}.tw{overflow-x:auto}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tri>div{padding:20px;border-radius:8px}.tri p{margin-top:6px}
+.sw{background:var(--night);color:#fff;transition:background .9s}.sw.on{background:#17608c}
+.sw .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.plate{width:124px;height:190px;border:0;border-radius:12px;background:#f7efe0;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 0 #051626}
+.plate i{display:block;width:54px;height:104px;border-radius:8px;border:3px solid #cfc3ab;background:linear-gradient(#e0d5bf 50%,#fffaf0 50%);transition:background .15s}
+.plate[aria-checked=true] i{background:linear-gradient(#fffaf0 50%,#d2c5aa 50%);border-color:#ffd54a}
+.sw .t{display:grid;gap:14px}
+.src a{overflow-wrap:anywhere}.src ul{margin:10px 0 0;padding-left:20px}
+footer{background:#081d30;color:#dbe6ec}footer .in{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 60px}footer h2{font-size:22px;color:#fff;margin-bottom:10px}footer p+p{margin-top:12px}
+@media(max-width:860px){.mapin,.hero .g,.board,footer .in{grid-template-columns:minmax(0,1fr)}.intro{padding-top:0}.hero .art{order:-1}}
+@media(max-width:600px){.house{grid-template-columns:24px repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:dense;gap:6px;padding:8px 8px 0;box-shadow:inset -6px 0 0 var(--brickd)}.house .room{grid-column:auto!important;grid-row:auto!important}.house .wide{grid-column:2/4!important}.shaft{grid-row:1/6}
+.two,.ba,.tri{grid-template-columns:minmax(0,1fr)}.bar{flex-direction:column}.bar div{flex:none;min-height:calc(var(--w)*9px + 40px)}.sw .in{grid-template-columns:minmax(0,1fr)}.car{height:34px}.moon{right:4%;top:calc(1% + var(--p)*50%)}#r-roof{margin-top:0}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:2px solid #14263a22}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+::view-transition-group(room){animation-duration:.6s;animation-timing-function:cubic-bezier(.5,0,.15,1)}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head><body>
+<main>
+<section id="map"><div class="dawn"></div><div class="sky" aria-hidden="true"><svg class="stars"></svg><svg class="moon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff3c9"/><circle cx="34" cy="38" r="9" fill="#ecd9a0"/><circle cx="62" cy="62" r="13" fill="#ecd9a0"/><circle cx="66" cy="28" r="5" fill="#ecd9a0"/></svg><svg class="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ffe08a"/></svg><svg class="city" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice"></svg></div>
+<div class="band mapin" style="padding-bottom:0"><div class="intro"><a class="brand" href="../index.html">The Guidewire</a><h1>Night rounds</h1><p>Ten short lessons on using AI in residency, whatever your specialty. Pick a room, learn one workflow, and leave with a prompt for your next shift.</p><div class="meter" aria-hidden="true"></div><p id="count" role="status"></p><p class="win" hidden>Good morning. You finished the whole building. Now go teach one of these to a co-resident.</p><div class="acts"><a class="btn" id="go" href="#clinic">Start in the clinic</a></div><button class="reset" type="button">Turn all the lights off and start over</button></div>
+<div class="bld"><a class="room" id="r-roof" href="#roof"></a><div class="house" id="house"><div class="shaft" aria-hidden="true"><div class="car"></div></div><div id="rooms" style="display:contents"></div></div></div></div>
+<div class="street" aria-hidden="true"><svg viewBox="0 0 170 80"><path d="M4 14q0-6 6-6h98v56H4z" fill="#fff"/><path d="M108 20h28q6 0 9 5l14 20q3 4 3 9v10h-54z" fill="#fff"/><path d="M116 27h18q4 0 6 4l9 14h-33z" fill="#83d2d6"/><path d="M4 42h158v8H4z" fill="#cf5743"/><path d="M50 15h10v8h8v9h-8v8H50v-8h-8v-9h8z" fill="#cf5743"/><rect x="96" y="2" width="18" height="7" rx="3" fill="#4a6fd0"/><circle cx="36" cy="65" r="13" fill="#14263a"/><circle cx="36" cy="65" r="6" fill="#cdd4e6"/><circle cx="130" cy="65" r="13" fill="#14263a"/><circle cx="130" cy="65" r="6" fill="#cdd4e6"/></svg></div>
+</section>
+<article id="lesson" hidden></article>
+<datalist id="specs"><option value="anesthesiology"><option value="dermatology"><option value="emergency medicine"><option value="family medicine"><option value="general surgery"><option value="internal medicine"><option value="neurology"><option value="neurosurgery"><option value="obstetrics and gynecology"><option value="ophthalmology"><option value="orthopedic surgery"><option value="otolaryngology"><option value="pathology"><option value="pediatrics"><option value="physical medicine and rehabilitation"><option value="plastic surgery"><option value="podiatric medicine and surgery"><option value="psychiatry"><option value="radiology"><option value="urology"></datalist>
+</main>
+<footer class="band"><div class="in"><div><h2>The Guidewire</h2><p>A free guide for residents by Peter Sorensen, DPM. Made with help from AI. Sources are listed in each room.</p><p>© 2026 Peter Sorensen, DPM</p></div><div class="small"><p>This is for education. It does not replace your attending, your hospital’s policies, official coding guidance or your own judgment with a patient.</p><p>AI tools change often. Confirm features, prices and privacy terms before you rely on them.</p><p><a href="https://soleintell.com">soleintell.com</a> and <a href="https://petersorensendpm.substack.com">The Guidewire on Substack</a></p></div></div></footer>
+<script>const r=(x,y,w,h,f,q='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${q}/>`;
+const c=(x,y,R,f)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f}"/>`;
+const p=(d,f,q='')=>`<path d="${d}" fill="${f}" ${q}/>`;
+const ln=(d,s,w=3)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const res=(x,y,s=1)=>`<g class="res" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="1" rx="17" ry="3" fill="#0003"/>${r(-9,-30,8,28,'#1d6f86')}${r(1,-30,8,28,'#185f74')}${r(-12,-4,12,5,'#ff7a59','rx="2.5"')}${r(0,-4,12,5,'#ff7a59','rx="2.5"')}${p('M-12-58q12-7 24 0l2 30h-28z','#2487a1')}${p('M4-60q5 0 8 2l2 30h-8z','#1d6f86')}${ln('M-12-53l-6 16 4 7','#2487a1',7)}${ln('M12-53l6 14-7 5','#1d6f86',7)}${r(4,-42,11,9,'#fff','rx="1"')}${p('M-5-60l5 7 5-7z','#b9764f')}${c(0,-69,10,'#c98259')}${p('M-11-68q-1-15 12-14 12 1 10 13-5-1-8-6-5 6-14 7z','#2a1a1c')}${c(9,-81,5,'#2a1a1c')}${c(-4,-68,1.3,'#2a1a1c')}${c(4,-68,1.3,'#2a1a1c')}${ln('M-3-63q3 2 6 0','#7d4632',1.4)}</g>`;
+const shell=(wall,floor,inner,o={})=>`<svg viewBox="0 0 320 200" aria-hidden="true">${r(0,0,320,200,wall)}${r(0,158,320,42,floor)}${r(0,154,320,5,'#ffffff66')}${inner}${p(`M${(o.l??160)-14} 24h28l70 176h-168z`,'#fff7cf','class="cone"')}${r(0,0,320,200,'','class="dim"')}${o.lamp===0?'':r((o.l??160)-1,0,2,12,'#344')+p(`M${(o.l??160)-18} 24q18-26 36 0z`,'#33485a')+`<ellipse class="bulb" cx="${o.l??160}" cy="24" rx="13" ry="4"/>`}</svg>`;
+const books=(x,y,n,cs)=>Array.from({length:n},(_,i)=>{const h=17+(i*7%9);return r(x+i*8,y-h,7,h,cs[i%cs.length])}).join('');
+const paper=(x,y,k=1,f='#fff')=>`<g transform="translate(${x} ${y}) scale(${k})">${r(0,0,24,31,f)}${ln('M4 7h16M4 13h16M4 19h11','#9aabb5',2)}</g>`;
+const ART={
+clinic:shell('#a9dcc3','#4f9a86',
+ r(18,30,70,52,'#fff')+r(23,35,60,42,'#17394d')+p('M50 41q-13 2-14 30 8 4 14-1zM56 41q13 2 14 30-8 4-14-1z','#6f97a8')+r(51.5,38,3,37,'#e4f1f5')+ln('M49 46q-9 1-11 6M57 46q9 1 11 6M49 53q-10 1-12 6M57 53q10 1 12 6M49 60q-10 1-13 6M57 60q10 1 13 6','#e4f1f5',1.6)+p('M54 58q9-1 9 8-3 5-9 4z','#cfe6ee')
+ +r(232,34,60,38,'#e8785f')+r(232,70,60,4,'#b9553f')+r(238,42,20,24,'#fff')+r(266,42,20,24,'#ffd54a')
+ +p('M94 92q7-5 12 2l18 27h76q6 0 6 6v5h-90q-5 0-8-5l-17-27q-2-5 3-8z','#e8785f')+p('M116 132h90v4h-90z','#b9553f')+r(122,136,78,26,'#e9f3f4')+r(126,140,33,18,'#c3d6da')+r(163,140,33,18,'#c3d6da')+r(138,147,9,3,'#5b7583')+r(175,147,9,3,'#5b7583')
+ +c(246,136,0,'#000')+r(240,134,30,7,'#33485a','rx="3"')+r(253,140,4,18,'#8fa3ad')+ln('M243 162l12-6 12 6','#8fa3ad',4)+res(218,192,1.02),{l:170}),
+library:shell('#f7cf6d','#a9622f',
+ r(14,34,136,124,'#7c3f22')+r(20,40,124,34,'#54270f')+r(20,79,124,34,'#54270f')+r(20,118,124,34,'#54270f')+books(23,74,15,['#e8785f','#2a8c9b','#fff0c9','#4a6fb5'])+books(23,113,13,['#4a6fb5','#ffd54a','#c94f6d','#2a8c9b'])+books(23,152,15,['#fff0c9','#c94f6d','#5d9a62','#e8785f'])
+ +r(192,118,112,8,'#7c3f22')+r(200,126,7,38,'#5d2c14')+r(290,126,7,38,'#5d2c14')+r(222,86,46,30,'#22384a','rx="3"')+r(226,90,38,22,'#9fe3ea')+ln('M231 97h18M231 103h26','#22384a',2)+r(214,115,62,4,'#c8d3d9','rx="2"')+r(280,107,16,5,'#c94f6d')+r(278,112,20,6,'#4a6fb5')
+ +ln('M205 117v-22l12-9','#2f6b4f',3)+p('M208 90l14-10 8 12z','#2f9468')+res(174,192,1.02),{l:226}),
+garage:shell('#a9b8f5','#5a639c',
+ r(0,24,320,14,'#7f8cd0')+r(26,38,16,118,'#8b98db')+r(278,38,16,118,'#8b98db')+r(26,96,16,12,'#ffd54a')+r(278,96,16,12,'#ffd54a')+ln('M54 196l12-34M264 196l-12-34','#dfe4ff',4)
+ +`<ellipse cx="160" cy="180" rx="104" ry="7" fill="#2b2f5c66"/>`+p('M62 150q2-16 22-18l24-4 24-27q5-5 14-5h44q10 0 17 7l22 25 20 4q13 3 13 18v14q0 6-6 6H68q-7 0-7-7z','#ef6a4e')+p('M62 158h200v6q0 6-6 6H68q-7 0-7-7z','#bd4734')+p('M121 127l19-20q3-3 8-3h15v23zM170 104h19q6 0 10 4l16 19h-45z','#d6f3f5')
+ +c(103,170,17,'#22263f')+c(103,170,8,'#cdd4e6')+c(222,170,17,'#22263f')+c(222,170,8,'#cdd4e6')+r(249,144,13,7,'#fff3b0','rx="3"')
+ +c(152,117,8,'#c98259')+p('M143 115q1-11 10-10 8 1 7 9-6 0-9-4-2 4-8 5z','#2a1a1c')+ln('M142 117q-1-14 11-14t10 12','#22384a',2.5)
+ +ln('M196 78v-22l16-4v21','#fff',3.5)+c(191,79,5,'#fff')+c(207,74,5,'#fff')+ln('M100 84v-17','#fff',3.5)+c(95,85,5,'#fff'),{l:160,lamp:1}),
+or:shell('#83d2d6','#3a8d99',
+ r(20,38,78,56,'#1d4657','rx="4"')+ln('M27 70h16l6-16 9 28 7-18 5 6h20','#8ff0a4',2.5)+r(54,94,8,18,'#1d4657')
+ +ln('M160 0v18l34 14M160 18l-32 12','#e9f3f4',5)+p('M98 44q28-28 56 0z','#e9f3f4')+`<ellipse class="bulb" cx="126" cy="44" rx="26" ry="5"/>`+p('M172 48q26-26 52 0z','#e9f3f4')+`<ellipse class="bulb" cx="198" cy="48" rx="24" ry="5"/>`
+ +r(96,116,122,10,'#22384a','rx="4"')+p('M92 116q4-20 34-20h50q18 0 22 14l20 0q6 0 6 6v18H92z','#2f74c0')+p('M92 122h132v12H92z','#245c9b')+r(206,106,24,10,'#fff','rx="4"')+c(216,101,9,'#d39a72')+p('M212 92q13-3 14 10-2 6-6 8-1-10-8-18z','#8fd0e8')+r(148,134,18,24,'#a9bcc4')+r(132,156,52,8,'#6b8088','rx="3"')
+ +r(250,118,54,7,'#dbe6ea')+r(254,125,4,36,'#9fb2ba')+r(296,125,4,36,'#9fb2ba')+r(250,113,54,5,'#2f74c0')+ln('M258 111h13M277 111l10-4M290 111h9','#fff',2.5)+res(238,194,1.04),{lamp:0,l:160}),
+journals:shell('#ffab97','#b04f55',
+ r(82,30,156,62,'#fff')+r(82,30,156,5,'#d8dfe3')+r(98,68,14,16,'#2a8c9b')+r(120,56,14,28,'#2a8c9b')+r(142,62,14,22,'#ffb02e')+r(164,46,14,38,'#ffb02e')+ln('M94 85h92','#22384a',2)+ln('M196 50h30M196 59h30M196 68h20','#aab7bf',3)
+ +`<ellipse cx="160" cy="138" rx="104" ry="16" fill="#7a2f38"/><ellipse cx="160" cy="133" rx="104" ry="16" fill="#d9774f"/>`+r(150,146,20,30,'#7a2f38')
+ +`<g transform="translate(0 122) skewX(-20)">${r(120,0,24,15,'#fff')+r(158,3,24,15,'#fff')+r(212,2,24,15,'#ffe9a6')+r(250,-1,24,14,'#fff')}</g>`+r(118,122,10,11,'#2a8c9b','rx="2"')+r(230,121,10,11,'#fff','rx="2"')
+ +p('M34 112q0-9 9-9t9 9v28H34zM30 138h28v8H30z','#4a2442')+ln('M36 146v18M52 146v18','#4a2442',4)+p('M268 112q0-9 9-9t9 9v28h-18zM262 138h28v8h-28z','#4a2442')+ln('M268 146v18M284 146v18','#4a2442',4)+res(76,196,1.04),{l:160}),
+research:shell('#cbdc78','#6f8a3c',
+ r(20,70,46,88,'#5b7583')+r(24,75,38,24,'#7c97a5')+r(24,103,38,24,'#7c97a5')+r(24,131,38,24,'#7c97a5')+r(37,85,12,4,'#e4edf0')+r(37,113,12,4,'#e4edf0')+r(37,141,12,4,'#e4edf0')
+ +[0,1,2,3,4,5,6].map(i=>r(24+(i%3)*2,64-i*5,34,5,i%2?'#fff':'#ffe9a6')).join('')
+ +r(112,32,104,62,'#b0713f')+r(117,37,94,52,'#e3b077')+paper(124,42,.9)+paper(152,45,.9,'#ffe08a')+paper(181,42,.9)+c(135,43,2.5,'#d8432f')+c(163,46,2.5,'#d8432f')+c(192,43,2.5,'#d8432f')+ln('M135 43q14 12 28 3 14 10 29-3','#d8432f',1.4)
+ +r(104,122,130,8,'#8c5429')+r(112,130,7,34,'#6b3d1b')+r(220,130,7,34,'#6b3d1b')+paper(132,93,.9)+paper(136,96,.9)+r(176,106,34,16,'#c94f6d','rx="2"')+r(188,96,10,11,'#7d2c44','rx="3"')+r(170,120,46,3,'#7d2c44')
+ +p('M276 158l-7-28h28l-6 28z','#d9604a')+p('M282 130q-24-20-16-46 16 14 17 44 0-36 17-50 8 26-16 52z','#3f7f3a')+res(252,194,1.04),{l:164}),
+callroom:shell('#cbb3ee','#6a4f96',
+ r(218,30,78,58,'#fff')+r(222,34,70,50,'#17405e')+c(274,48,8,'#fff3c4')+c(277,46,7,'#17405e')+p('M222 84v-14h12v-8h12v12h14v-9h14v13h18v6z','#0c2840')
+ +r(14,44,7,118,'#4a3370')+r(128,44,7,118,'#4a3370')+r(18,74,114,9,'#4a3370')+r(18,128,114,9,'#4a3370')+r(22,64,108,11,'#fff')+r(48,60,82,15,'#ef8b6b','rx="4"')+r(24,56,24,10,'#f4efff','rx="4"')+r(22,118,108,11,'#fff')+r(24,110,24,10,'#f4efff','rx="4"')+p('M52 128q2-17 20-14 22-6 34 4 12-6 26 4v7H52z','#2a8c9b')+ln('M104 74v52M118 74v52M104 88h14M104 100h14M104 112h14','#e8def7',2.5)
+ +r(196,122,108,7,'#4a3370')+r(202,129,6,34,'#36245a')+r(292,129,6,34,'#36245a')+p('M224 96h40l4 24h-48z','#22384a')+p('M228 100h32l3 16h-38z','#fff')+ln('M233 105h18M233 110h22','#8795a1',2)+r(216,119,56,3,'#c8d3d9')+r(282,110,11,12,'#ffd54a','rx="2"')+res(176,194,1.04),{l:176}),
+billing:shell('#ffb65f','#a35227',
+ r(18,34,88,62,'#fff')+[0,1,2,3].map(i=>r(24+i*20,40,16,10,'#e8785f')+r(24+i*20,54,16,10,'#f3d9c3')+r(24+i*20,68,16,10,i==2?'#2a8c9b':'#f3d9c3')+r(24+i*20,82,16,9,'#f3d9c3')).join('')
+ +r(246,48,56,110,'#476a75')+[0,1,2,3].map(i=>r(250,52+i*26,48,22,'#6c919d')+r(268,60+i*26,12,4,'#e4edf0')).join('')
+ +r(96,122,136,9,'#7c3f22')+p('M102 131h124v31H102z','#94502c')+r(134,80,58,36,'#22384a','rx="3"')+r(138,84,50,28,'#d6f3f5')+ln('M144 91h14M144 98h14M144 105h14','#22384a',2.5)+ln('M168 91h14M168 98h9M168 105h14','#e8785f',2.5)+r(158,116,10,6,'#22384a')+r(204,104,22,18,'#fff','rx="2"')+r(207,107,16,4,'#5d9a62')+[0,1,2].map(i=>c(210+i*5,115,1.7,'#22384a')).join('')+r(106,112,20,10,'#fff')+r(108,108,20,4,'#ffe9a6')+res(76,194,1.04),{l:166}),
+stage:shell('#f59bbf','#8f3560',
+ r(84,28,152,78,'#7b2350')+r(90,34,140,66,'#fff')+c(124,62,13,'#c98259')+p('M110 60q0-15 15-14 14 1 13 14-7-1-11-6-5 6-17 6z','#2a1a1c')+p('M102 96q2-18 22-18t22 18z','#2487a1')+r(156,52,60,8,'#22384a')+ln('M157 70h56M157 78h56M157 86h38','#aab7bf',3)
+ +p('M0 0h48q8 60-20 158H0z','#c02f55')+p('M320 0h-48q-8 60 20 158h28z','#c02f55')+ln('M14 0q6 80-4 156M32 0q6 70-12 156M306 0q-6 80 4 156M288 0q-6 70 12 156','#97203f',4)
+ +p('M50 150h220l22 14H28z','#c96b54')+p('M180 116h44l-5 40h-34z','#7c3f22')+p('M176 110h52v7h-52z','#a9622f')+ln('M202 110q2-12-7-16','#22384a',2.5)+c(194,93,3.5,'#22384a')
+ +[0,1,2,3,4,5,6].map(i=>c(28+i*44,184,10,'#4d1836')+p(`M${12+i*44} 200q2-14 16-14t16 14z`,'#4d1836')).join('')+`<g transform="translate(-52 -40)">${res(206,196,1)}</g>`,{l:200}),
+roof:`<svg viewBox="0 0 640 170" aria-hidden="true">${r(0,150,640,20,'#ffe6c7')}${r(0,162,640,8,'#d9b98f')}
+ ${ln('M470 150V96M540 150V96M470 150l70-54M540 150l-70-54','#6b4a3c',5)}${r(462,50,86,50,'#9c6a4c')}${ln('M476 50v50M491 50v50M506 50v50M521 50v50M535 50v50','#7c4f36',2)}${p('M456 52l49-28 49 28z','#5b3a2b')}
+ ${r(570,84,60,66,'#cf5743')}${r(566,78,68,8,'#ffe6c7')}${r(586,100,28,50,'#3a1f2a')}
+ ${ln('M250 150V22','#d8dfe3',5)}${p('M250 28h72l13 11-13 11h-72z','#ffd54a')}${p('M250 58h-62l-13 11 13 11h62z','#83d2d6')}${p('M250 88h54l13 11-13 11h-54z','#f59bbf')}
+ <g transform="translate(405 0)">${res(0,150,.86)}</g>${r(330,132,50,6,'#7c3f22')}${ln('M338 138v12M372 138v12','#5d2c14',4)}${r(344,122,8,10,'#fff')}
+ ${ln('M250 24Q370 78 505 26','#24384a',2)}${[.08,.2,.32,.44,.56,.68,.8,.92].map(t=>{const x=(1-t)**2*250+2*t*(1-t)*370+t*t*505,y=(1-t)**2*24+2*t*(1-t)*78+t*t*26;return `<circle class="bulb" cx="${x}" cy="${y+6}" r="5.5"/>`}).join('')}</svg>`
+};
+const F=(k,l,ex,o={})=>({k,l,ex,...o});
+const SPEC=F('spec','Your specialty','internal medicine',{ph:'internal medicine, surgery, pediatrics...',list:1});
+const DOI=d=>'https://doi.org/'+d;
+const S={hhs:['HHS: Guidance on de-identification of protected health information','https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html'],ama:['AMA: CPT office visit E/M code changes','https://www.ama-assn.org/system/files/2020-04/e-m-office-visit-changes.pdf'],gn:['Google: Gemini Notebook plans and limits','https://support.google.com/notebooklm/answer/16213268'],icmje:['ICMJE: Use of AI by authors','https://icmje.acponline.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html'],llm:['Thirunavukarasu et al. Large language models in medicine. Nature Medicine, 2023',DOI('10.1038/s41591-023-02448-8')]};
+const ROOMS=[
+{id:'clinic',c:'#a9dcc3',at:'3/2',place:'Clinic room',t:'Clean up a clinic note',
+lead:'Give the AI a rough, de-identified note. Get it back in SOAP order with every gap marked, then see what the documentation supports.',
+steps:[['Strip the identifiers','Name, dates, record numbers, address, phone, photos. HIPAA Safe Harbor lists 18 types, so keep that list handy.'],['Ask for structure','Request SOAP order and tell it to mark whatever is missing.'],['Compare the two','Read your version beside the new one. The gaps are your lesson.'],['Audit it','Ask which visit level the note supports as written, and why.']],
+phi:1,prompts:[{n:'Restructure a note',f:[SPEC,F('visit','Visit type','New patient, knee pain'),F('note','De-identified note','Here for knee pain. Hurts on stairs. Had it a while. X-ray shows moderate arthritis. Will try conservative. PT, weight loss, NSAID.',{big:1})],
+x:`Put this {spec} note into SOAP format.
+
+Use only what I wrote. Where something is missing, write [missing: what you would want to know] and leave it for me to fill in. Do not add measurements, history, exam findings, diagnoses or medications.
+
+Visit type: {visit}
+
+Note:
+{note}`},{n:'Audit a note',f:[SPEC,F('kind','Patient type','an established patient',{opt:['a new patient','an established patient']}),F('note','De-identified note','Follow up for high blood pressure. Home readings still high on current medication. No chest pain or headache. Reviewed labs from last week. Increasing the dose, recheck in 4 weeks.',{big:1})],
+x:`I am a resident in {spec}, practicing documentation. This office visit is for {kind}.
+
+Review the note using current CPT office visit rules, where the level rests on medical decision making or on total time on the date of the encounter.
+
+Take problems addressed, data reviewed and risk one at a time. For each, quote the words in the note that support it. Then tell me which level the note supports as written and what is unclear.
+
+Note:
+{note}`}],
+xt:'What a good result looks like',x:`<div class="ba"><div><h3>Your note</h3><p>Here for knee pain. Hurts on stairs. Had it a while. X-ray shows moderate arthritis. Will try conservative. PT, weight loss, NSAID.</p></div><div><h3>What you want back</h3><p><b>S:</b> Knee pain, worse on stairs. <mark>[missing: side, duration, severity, prior treatment]</mark></p><p><b>O:</b> X-ray shows moderate arthritis. <mark>[missing: views, swelling, range of motion, stability, gait]</mark></p><p><b>A:</b> Moderate knee arthritis. <mark>[missing: laterality]</mark></p><p><b>P:</b> PT, weight loss, NSAID. <mark>[missing: drug, dose, kidney, GI and heart risk, follow-up]</mark></p></div></div><p>If the AI hands you a duration, an exam finding or a dose you never wrote, it made that up. Delete it.</p>`,
+watch:['<b>Pasting the output into the chart.</b> The AI was never in the room. You were.','<b>Skipping your hospital policy.</b> Many programs name the AI tools you may use and block the rest. Check first, even with de-identified text.','<b>Old E/M advice.</b> Since 2021, history and exam no longer set the level for office visits. Some AI answers still say they do.'],
+tips:['Do two or three notes after clinic. It takes less time than you think.','The audit teaches more than the rewrite. You start hearing the missing pieces while the patient is still talking.','Run the same note with a co-resident and compare what each of you missed.'],src:[S.hhs,S.ama]},
+{id:'library',c:'#f7cf6d',at:'2/2',place:'Library',t:'Study with an AI tutor',
+lead:'Turn a chapter into a conversation. Set your level, get quizzed, and have your reasoning corrected along the way.',
+steps:[['Add your material','A chapter, a guideline, an article or your own notes. Stick to material you have the right to use.'],['Turn on the tutor mode','Guided Learning in Gemini, Study Mode in ChatGPT, or Learning Mode in Claude.'],['Set your level','Say your year and what you already know, so it skips the basics.'],['Answer before you look','Commit to an answer and explain why. Then let it correct you.']],
+prompts:[{n:'Quiz me',f:[SPEC,F('year','Your year','PGY-2',{opt:['Student','PGY-1','PGY-2','PGY-3','PGY-4 or above','Fellow']}),F('topic','Topic','Acid-base disorders'),F('n','Number of questions','5',{opt:['3','5','10']})],
+x:`I am training in {spec} ({year}) and studying {topic}. Use the material I uploaded.
+
+Quiz me with {n} board-style questions, one at a time. Wait for my answer and my reasoning before you respond.
+
+After each answer, tell me whether my reasoning holds up and point to the page or section that supports the correction. If the material does not cover something, say so.
+
+At the end, list my two weakest areas and what to review next.`},{n:'Compare two ideas',f:[F('a','First concept','Nephrotic syndrome'),F('b','Second concept','Nephritic syndrome')],
+x:`Using only the material I uploaded, compare {a} with {b}.
+
+Make a table with these rows: what it is, how it works, how it shows up, how it is approached, and what examiners tend to ask. Cite the page for each row. Leave a cell blank if the material does not cover it.`},{n:'Study file loop',f:[SPEC,F('topic','Today’s topic','Acid-base disorders'),F('file','Your progress.md so far','# Study progress\n\n## Acid-base disorders\n- Solid: anion gap, compensation rules\n- Weak: mixed disorders, delta gap\n- Review next: Friday',{big:1,ph:'Paste your file, or type: first session'})],
+x:`I am training in {spec}. I track my studying in a Markdown file called progress.md, and we update it together each session.
+
+Today’s topic: {topic}
+
+My file so far:
+{file}
+
+Ask me for today’s date first. Then quiz me one question at a time, starting with anything marked weak or due for review, then new material on today’s topic. Wait for my reasoning before you respond.
+
+When I say “wrap up”, give me the full updated file in one code block. For each topic, list what is solid, what is weak and why I missed it, and when to review next. Keep my older entries, and log only what happened in this session.`}],
+xt:'Three tutors that work',x:`<div class="tw"><table class="stack"><thead><tr><th>Tool</th><th>Turn on</th><th>Good to know</th></tr></thead><tbody><tr><td>Gemini</td><td>Guided Learning</td><td>Works closely with Google Drive</td></tr><tr><td>ChatGPT</td><td>Study Mode</td><td>Asks questions that build toward the answer</td></tr><tr><td>Claude</td><td>Learning Mode</td><td>Pushes you to explain your thinking</td></tr></tbody></table></div><p>All three have free versions. Try one chapter in each and keep the one you will actually open.</p><h2>Pro tip: build a study memory</h2><p>A new chat often starts from zero. These two setups let each session build on the last one.</p><div class="tri" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><div style="background:var(--c)"><h3>The Markdown loop</h3><p>Keep one plain text file called progress.md. Paste it in when you start, get quizzed, then have the AI hand back an updated copy. Save it over the old one and repeat next time.</p><p>The “Study file loop” prompt above runs the whole thing.</p></div><div style="background:var(--c)"><h3>RAG</h3><p>Short for retrieval-augmented generation. The AI looks up passages in your own files, then answers from them.</p><p>The easy way in is Gemini Notebook. Add your chapters, guidelines and progress file, then ask what to study next. Swap in the new progress file after each session.</p></div></div>`,
+watch:['<b>Reading summaries all night.</b> It feels productive and it fades fast. Practice testing is one of the best-supported ways to learn.','<b>Trusting a board fact you cannot find.</b> If it is missing from your source, look it up before you memorize it.'],
+tips:['Upload a guideline with the textbook chapter and ask where they disagree.','Keep one chat per topic so your weak spots stay in one place.','Come back two days later and ask for the same quiz with new questions.'],src:[['Dunlosky et al. Improving students’ learning with effective learning techniques. 2013',DOI('10.1177/1529100612453266')],['Roediger and Karpicke. Test-enhanced learning. Psychological Science, 2006',DOI('10.1111/j.1467-9280.2006.01693.x')]]},
+{id:'garage',c:'#a9b8f5',at:'3/3',place:'Parking garage',t:'Turn lectures into a commute',
+lead:'Gemini Notebook, the tool that used to be called NotebookLM, answers from the files you give it. It will also turn them into audio for the drive home.',
+steps:[['One notebook per topic','Cardiology, renal, trauma, procedures. Match your board outline.'],['Add good sources','Slides, a chapter, two or three key papers and your own notes.'],['Make an Audio Overview','Tell it what to focus on. Then press play in the car.'],['Ask across sources','Have it show where two papers disagree, then click the citations.']],
+prompts:[{n:'Focus the audio',f:[SPEC,F('topic','Topic','Septic shock'),F('year','Audience','PGY-2 residents',{opt:['fourth-year students','PGY-1 residents','PGY-2 residents','senior residents','fellows']}),F('focus','What to spend time on','Fluids, when to start vasopressors, and where the trials disagree',{big:1})],
+x:`Make this episode about {topic} for {year} in {spec}. Skip the basics.
+
+Spend most of the time on: {focus}
+
+Say which source each main point comes from. Where the sources disagree, explain both sides. End with five questions I should be able to answer.`},{n:'Find the disagreement',f:[F('q','Clinical question','Do balanced fluids beat saline in critically ill adults?')],
+x:`Across every source in this notebook: {q}
+
+List which sources agree, which disagree, and what is different about their patients or methods. Cite the passage for each point. If the sources cannot answer this, tell me what kind of paper I should add.`}],
+xt:'What to put in the first notebook',x:`<div class="tri"><div style="background:var(--c)"><h3>For boards</h3><p>One chapter, one lecture and your own missed questions.</p></div><div style="background:var(--c)"><h3>For journal club</h3><p>The assigned paper and one good review on the same topic.</p></div><div style="background:var(--c)"><h3>For your research</h3><p>Every paper in your reference list. Ask what they have in common.</p></div></div><p>Free accounts currently get 100 notebooks with up to 50 sources in each.</p>`,
+watch:['<b>Thinking it cannot be wrong.</b> Answering from your files cuts down on invention. It can still misread a table, so click the citation.','<b>Blurry lecture photos.</b> If you cannot read the slide, it probably cannot either.','<b>Fifty unrelated PDFs.</b> Keep each notebook to one topic.'],
+tips:['Listen first, then quiz yourself when you park. The audio is the warm-up.','Split topics with your co-residents and share the notebooks.','Follow the citation back to the original when you are writing a paper.'],src:[S.gn,['Roediger and Karpicke. Test-enhanced learning. Psychological Science, 2006',DOI('10.1111/j.1467-9280.2006.01693.x')]]},
+{id:'or',c:'#83d2d6',at:'1/2',wide:1,place:'Operating room',t:'Prep for tomorrow’s case',
+lead:'Fifteen focused minutes before a surgery or a bedside procedure. Know the anatomy, the decisions and the questions you want to ask your attending.',
+steps:[['Get the briefing','Ten minutes on anatomy, decision points and technique options.'],['Expect trouble','Three minutes on what tends to go wrong and the first sign of it.'],['Check the source','Two minutes in your procedure text or the device guide. This part decides what you trust.'],['Reflect after','Write down what surprised you while it is fresh.']],
+phi:1,prompts:[{n:'Case briefing',f:[{...SPEC,ex:'general surgery'},F('proc','Procedure','Laparoscopic cholecystectomy'),F('pt','Patient factors, no identifiers','50s, type 2 diabetes, prior abdominal surgery'),F('pref','Attending preferences','Wants the critical view of safety shown before anything is clipped')],
+x:`I am a resident in {spec}, getting ready to assist with a procedure. Help me study tonight.
+
+Procedure: {proc}
+Patient factors: {pt}
+Attending preferences: {pref}
+
+Give me:
+1. The anatomy at risk and where it sits
+2. The main decision points and what experienced operators weigh at each
+3. Technique or device options and the tradeoffs between them
+4. How these patient factors could change the plan
+5. Five good questions to ask my attending
+
+Mark anything I should confirm in a procedure text, a drug reference or the manufacturer’s guide. Do not guess at device sizes or drug doses.`},{n:'What could go wrong',f:[F('proc','Procedure','Laparoscopic cholecystectomy'),F('pt','Patient factors, no identifiers','50s, type 2 diabetes, prior abdominal surgery')],
+x:`For {proc} in a patient with these factors: {pt}
+
+List the complications a resident should be watching for, during the procedure and after. For each one, give me the earliest sign, why it happens, and what I should read about how it is managed.
+
+Tell me where the evidence is weak or experts disagree.`},{n:'Reflect after',f:[F('proc','Procedure','Laparoscopic cholecystectomy'),F('what','What happened, no identifiers','The dissection took longer than I expected. I lost my orientation with the camera and the attending had to reset the view.',{big:1})],
+x:`I just assisted on {proc}. Here is what I noticed:
+
+{what}
+
+Ask me three questions that help me think it through, one at a time. Then help me write down one thing to repeat, one thing to study, and one thing to try next time.`},{n:'Case file loop',f:[{...SPEC,ex:'general surgery'},F('proc','Next procedure','Laparoscopic cholecystectomy'),F('file','Your cases.md so far, no identifiers','# Case log\n\n## Laparoscopic cholecystectomy\n- Times assisted: 2\n- Going well: port placement\n- Work on: camera orientation\n- Ask next time: when to convert to open',{big:1,ph:'Paste your file, or type: first case'})],
+x:`I am a resident in {spec}. I track what I learn from procedures in a Markdown file called cases.md, and we update it together. It never contains patient identifiers or dates.
+
+Next procedure: {proc}
+
+My file so far:
+{file}
+
+Before the case: remind me what I said I would work on, quiz me on it one question at a time, and help me pick one goal and one question for my attending.
+
+After the case, I will come back and say “debrief”. Ask me what happened, one question at a time. Then give me the full updated file in one code block. For each procedure, list times assisted, what is going well, what to work on, and what to ask next time. Keep my older entries and log only what I tell you. If I mention anything that could identify a patient, leave it out and tell me.`}],
+xt:'Your fifteen minutes',x:`<div class="bar"><div style="--w:10"><b>10 min</b>Briefing</div><div style="--w:3"><b>3 min</b>Trouble</div><div style="--w:2"><b>2 min</b>Source</div></div><p>Good question to bring in: “What would make you change the plan once we have started?”</p><h2>Pro tip: build a case memory</h2><p>A new chat often starts from zero. These two setups let each case build on the last one.</p><div class="tri" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><div style="background:var(--c)"><h3>The Markdown loop</h3><p>Keep one plain text file called cases.md. Paste it in before a case to review what you wanted to work on. Debrief after, then save the updated copy over the old one.</p><p>The “Case file loop” prompt above runs the whole thing. Keep names, dates and record numbers out of the file.</p></div><div style="background:var(--c)"><h3>RAG</h3><p>Short for retrieval-augmented generation. The AI looks up passages in your own files, then answers from them.</p><p>The easy way in is Gemini Notebook. Add procedure chapters, device guides and your case file, then ask what to review before tomorrow. Click the citations to check it.</p></div></div>`,
+watch:['<b>Treating it as a technique guide.</b> It is a study partner. Your attending and your procedure text have the final word.','<b>Device and dose details.</b> AI can be out of date or simply wrong. Use the manufacturer’s guide and a drug reference.','<b>Tiny details that identify someone.</b> A rare injury plus a date can be enough.'],
+tips:['Bring one specific question to the scrub sink or the bedside. Attendings notice.','Say the steps out loud from memory before you read anything. The spot where you stall is what to study.','Debrief the same day. The details fade fast.'],src:[S.hhs,['Ericsson. Deliberate practice and acquisition of expert performance. 2008',DOI('10.1111/j.1553-2712.2008.00227.x')]]},
+{id:'journals',c:'#ffab97',at:'2/3',place:'Journal club',t:'Keep up with the research',
+lead:'A twenty-minute weekly scan. The AI sorts the pile and you read the papers that matter.',
+steps:[['Collect','Set PubMed alerts for your topics. Save the week’s papers in one folder.'],['Sort','Upload the batch and ask what to read, skim or skip.'],['Extract','Pull the key facts from your top papers into one table.'],['Verify and save','Check the numbers against the paper, then add it to your running list.']],
+prompts:[{n:'Sort the pile',f:[F('topic','Your focus','Heart failure'),F('q','A question you care about','Which patients benefit most from starting therapy before discharge?')],
+x:`I uploaded this week’s papers. My focus is {topic}, and the question on my mind is: {q}
+
+Sort them into READ, SKIM and SKIP. For each, give the title, the study design, one sentence on what it found, and why you sorted it that way.
+
+Judge by relevance and study quality. Do not upgrade a paper because its conclusion is exciting.`},{n:'Pull the key facts',f:[F('title','Paper title','',{ph:'Paste the title of an uploaded paper'})],
+x:`From the paper “{title}”, fill in this table: study design, population, sample size, intervention, comparison, primary outcome, main result with confidence interval or p value, follow-up, funding, and biggest limitation.
+
+Quote the sentence or table each number came from. Write “not reported” where the paper does not say.`},{n:'See the big picture',f:[F('topic','Topic','Early mobility in the ICU')],
+x:`Across the papers I uploaded on {topic}: where do they agree, where do they conflict, and what could explain the conflict?
+
+Finish with one study that is missing from this set and would be realistic for a residency program to run. Cite the paper behind each claim.`}],
+xt:'Twenty minutes, once a week',x:`<div class="bar"><div style="--w:5"><b>5 min</b>Collect</div><div style="--w:5"><b>5 min</b>Sort</div><div style="--w:7"><b>7 min</b>Extract</div><div style="--w:3"><b>3 min</b>Save</div></div><p>Claude handles several long papers at once well. ChatGPT and Gemini can do this too.</p>`,
+watch:['<b>Citing a summary.</b> If it goes in your reference list, you read it.','<b>Skipping the methods.</b> That is where a good headline falls apart.','<b>Uploading what you should not.</b> Check your library’s license before you upload subscription PDFs.'],
+tips:['Before journal club, add two related papers and run the big picture prompt.','Keep one alert outside your niche.','Your saved tables become the literature review for your next project.'],src:[['PubMed','https://pubmed.ncbi.nlm.nih.gov/'],['Pautasso. Ten simple rules for writing a literature review. 2013',DOI('10.1371/journal.pcbi.1003149')]]},
+{id:'research',c:'#cbdc78',at:'2/4',place:'Research office',t:'Get through the IRB',
+lead:'Go from a rough idea to a protocol draft your PI can mark up. You bring the science and the AI helps with the forms.',
+steps:[['Say it plainly','Write what you want to study, how, and why. Three or four sentences.'],['Draft the protocol','Have the AI expand it and list the decisions you still need to make.'],['Build the attachments','Consent form, data plan and variable list, all from the same protocol.'],['Take it to your PI','Move it into your IRB’s own template and review it together.']],
+prompts:[{n:'Draft the protocol',f:[SPEC,F('design','Study design','Retrospective chart review',{opt:['Retrospective chart review','Prospective cohort','Survey study','Pilot trial']}),F('q','Research question','Does a phone call after discharge relate to 30-day readmission in heart failure?',{big:1}),F('data','Data source','Our hospital records, five years of admissions'),F('out','Primary outcome','Readmission within 30 days')],
+x:`Help me draft an IRB protocol. I am a resident in {spec}, working with a faculty PI.
+
+Design: {design}
+Question: {q}
+Data source: {data}
+Primary outcome: {out}
+
+Before you write, ask me about anything you need. Then draft: background, aims, design, eligibility, data collection, analysis plan, risks specific to this design, and data security.
+
+Use [decide: ...] wherever my team has to make a choice. Do not invent citations, sample sizes or approvals.`},{n:'Answer reviewers',f:[F('com','Reviewer comments','Please clarify how records will be de-identified and who holds the key.',{big:1})],
+x:`My IRB sent back these comments:
+
+{com}
+
+Set up a point-by-point response. For each comment, restate it in one line, ask me what we changed, and leave space for the section and page. Keep the tone professional and cooperative. Do not claim a change I have not told you about.`},{n:'List the variables',f:[F('sum','Protocol summary','Retrospective review of heart failure admissions, discharge phone calls and 30-day readmission.',{big:1})],
+x:`From this protocol, build a data dictionary for REDCap:
+
+{sum}
+
+Make a table with variable name, label, field type, choices, and whether it is an identifier. Include only what the analysis needs, and flag any identifier we could drop.`}],
+xt:'What it can help you draft',x:`<div class="tri"><div style="background:var(--c)"><h3>To submit</h3><p>Protocol, consent form, HIPAA waiver request, data plan.</p></div><div style="background:var(--c)"><h3>To run the study</h3><p>Variable list, data collection sheet, recruitment script.</p></div><div style="background:var(--c)"><h3>To stay approved</h3><p>Reviewer responses, modification requests, continuing review.</p></div></div>`,
+watch:['<b>Boilerplate risks.</b> A chart review’s main risk is loss of privacy. Say how you will protect it.','<b>Your board’s template.</b> Most IRBs want their own form. Start there.','<b>Aims that are too big.</b> The AI loves a big study. You have one residency.'],
+tips:['Ask your program for a protocol that already passed and match its format.','Reviewer comments are where projects stall. Answer them the same week.','Put the renewal date in your calendar the day you are approved.'],src:[['HHS: 45 CFR 46, protection of human subjects','https://www.hhs.gov/ohrp/regulations-and-policy/regulations/45-cfr-46/index.html'],['REDCap','https://project-redcap.org/']]},
+{id:'callroom',c:'#cbb3ee',at:'1/3',place:'Call room',t:'Write the abstract',
+lead:'You write the science. The AI helps you outline it, tighten it and find the holes before a reviewer does.',
+steps:[['Outline','Give it your design and results. Get back a skeleton.'],['Write it yourself','A rough paragraph in your words beats a smooth one in someone else’s.'],['Get critiqued','Ask for weak claims, gaps and unclear sentences.'],['Disclose','Tell the journal which tool you used and what for.']],
+prompts:[{n:'Tough reviewer',f:[F('sec','Section','Discussion',{opt:['Abstract','Introduction','Methods','Results','Discussion']}),F('txt','Your draft','Our results prove that early mobility is safe for all patients.',{big:1})],
+x:`Act as a tough, fair peer reviewer. This is the {sec} of my manuscript.
+
+Find: claims my data cannot support, gaps in the logic, unclear sentences, and places that need a citation. Quote each problem and explain it. Do not rewrite it for me, and do not suggest specific references.
+
+{txt}`},{n:'Structured abstract',f:[F('j','Journal or meeting','My specialty’s annual meeting'),F('w','Word limit','250'),F('d','Design, sample and results','',{big:1,ph:'Your real numbers go here'})],
+x:`Help me shape a structured abstract for {j}, {w} words or fewer. I will paste their required headings next.
+
+Use only these facts:
+{d}
+
+Past tense for methods and results. Keep the conclusion no stronger than the data. Mark anything missing as [needed: ...].`}],
+xt:'Where the lines are',x:`<div class="tri"><div style="background:#bfe6c8"><h3>Go ahead</h3><p>Outlining, grammar, clarity, formatting, finding weak arguments.</p></div><div style="background:#ffe08a"><h3>Slow down</h3><p>First drafts of methods or discussion. Check the journal’s policy and rewrite in your own words.</p></div><div style="background:#ffb3a5"><h3>Stop</h3><p>Making up data, results or references. Listing an AI as an author.</p></div></div><p>ICMJE asks authors to disclose AI use at submission, in the cover letter and in the manuscript where it applies.</p>`,
+watch:['<b>References that do not exist.</b> AI can produce a perfect-looking citation for a paper nobody wrote. Open every one.','<b>Confidential reviews.</b> If you peer review for a journal, keep that manuscript out of AI tools unless the journal allows it.','<b>Losing your voice.</b> Read it out loud. If you would never say it, change it.'],
+tips:['Start with a conference abstract. It is short and the deadline is real.','Paste the author guidelines and ask for a checklist of what you missed.','Keep a note of the tool, the date and what you used it for. Disclosure takes one minute.'],src:[S.icmje]},
+{id:'billing',c:'#ffb65f',at:'3/4',place:'Billing office',t:'Practice your coding',
+lead:'Code the case yourself, then compare your reasoning with the AI. You are building judgment here. Real claims go through your coding team.',
+steps:[['Go first','Write down your codes before you ask anything.'],['Ask for reasoning','The explanation is worth more than the code.'],['Argue it out','Where you disagree, make it defend its answer.'],['Look it up','Settle it with the current CPT, ICD-10-CM and NCCI files.']],
+phi:1,prompts:[{n:'Check my codes',f:[SPEC,F('case','De-identified case','Established patient. Type 2 diabetes, control getting worse. High blood pressure, at goal. Reviewed A1c and kidney function. Changed medication.',{big:1}),F('mine','Your codes and why','',{big:1,ph:'Your best attempt goes here'})],
+x:`I am a resident in {spec}, practicing coding for education. This is not a real claim.
+
+Case:
+{case}
+
+My attempt:
+{mine}
+
+Go through my reasoning first. Then give your own CPT and ICD-10-CM answer with the reason for each. Cover laterality where it applies, modifiers and possible NCCI edits. List the documentation you would need to see.
+
+Tell me what to verify in this year’s code books, since your information may be out of date.`},{n:'Teach me a concept',f:[SPEC,F('c','Concept','Modifier 25 and a visit on the same day as a procedure'),F('y','Your level','new to coding',{opt:['new to coding','comfortable with the basics']})],
+x:`Teach me this coding concept: {c}. I am a resident in {spec}, {y}.
+
+Explain the rule and why it exists. Give two examples from my specialty, one where it applies and one where it does not. Then quiz me with three short cases, one at a time.
+
+Point me to the official source to confirm it.`}],
+xt:'Try this one',x:`<div class="ba" style="grid-template-columns:1fr"><div style="background:var(--c)"><h3>Practice case</h3><p>A 34-year-old cut the left forearm on a kitchen knife. The wound is 3 cm. There is no tendon, nerve or vessel injury. It is irrigated and closed in a single layer with sutures, and the tetanus vaccine is updated.</p><p>Write your CPT and ICD-10-CM codes. Then ask yourself which details set the repair code, and what the note would need before you could also report a separate visit.</p></div></div>`,
+watch:['<b>Bundled procedures.</b> AI often lists codes that NCCI edits package together.','<b>Old codes.</b> CPT changes every January and ICD-10-CM every October.','<b>Missing laterality.</b> Many injury, joint and eye diagnosis codes need left or right.','<b>Generous visit levels.</b> Make it quote the note for every level it gives you.'],
+tips:['Two cases a week is plenty.','Save the ones you missed and redo them in a month.','Ask your coder what residents get wrong most. Then practice that.'],src:[S.ama,['CMS: National Correct Coding Initiative edits','https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits']]},
+{id:'stage',c:'#f59bbf',at:'1/4',place:'Lecture hall',t:'Introduce yourself well',
+lead:'Someone will search your name before an interview or a talk. Give them something accurate to find.',
+steps:[['Search yourself','Look at what comes up today, on Google and in an AI chat.'],['Fix LinkedIn','It is often the first real result.'],['Write three bios','50, 100 and 250 words, ready to send.'],['Publish one thing','A short article with your name on it lasts for years.']],
+prompts:[{n:'Three bios',f:[F('who','Name and credentials','',{ph:'First Last, MD'}),F('role','Current role','PGY-2 internal medicine resident'),F('int','Interests','Critical care and resident education'),F('did','Things you have done','',{big:1,ph:'Posters, papers, leadership, teaching'})],
+x:`Write three versions of my professional bio in third person: 50, 100 and 250 words.
+
+Name: {who}
+Role: {role}
+Interests: {int}
+What I have done: {did}
+
+Use only these facts. I am still in training, so do not call me an expert or a leader. No buzzwords. Plain sentences someone could read out loud at a podium.`},{n:'LinkedIn',f:[F('role','Current role','PGY-2 internal medicine resident'),F('int','Interests','Critical care and resident education'),F('goal','Who you hope finds you','Fellowship directors')],
+x:`Write a LinkedIn headline and a 120-word About section.
+
+Role: {role}
+Interests: {int}
+I hope this reaches: {goal}
+
+First person, specific, no buzzwords. Give me three headline options and ask me for one real story you could use in the opening line.`},{n:'A short email',f:[F('to','Who it is for','A fellowship director I met at a conference'),F('why','Why you are writing','To ask about visiting for a day'),F('det','One specific detail','We talked about her lecture on family meetings in the ICU')],
+x:`Draft a short, warm, professional email.
+
+To: {to}
+Reason: {why}
+Specific detail: {det}
+
+Under 120 words. One clear ask. No flattery beyond that detail, and no filler opening.`}],
+xt:'Best return on your time',x:`<div class="bar"><div style="--w:4"><b>LinkedIn</b>Most people look here</div><div style="--w:3"><b>Bios</b>Ready when asked</div><div style="--w:3"><b>One article</b>Stays searchable</div><div style="--w:2"><b>Emails</b>Opens doors</div></div><p>AI search tools pull from public pages. Use the same name and credentials everywhere so they connect the dots.</p>`,
+watch:['<b>Sounding like everyone else.</b> If a classmate could paste your bio, it needs more of you in it.','<b>Overselling.</b> “Resident with an interest in critical care” is honest and it works.','<b>Patient stories and photos.</b> Leave them out of public posts unless you have proper authorization.'],
+tips:['Update your bio when something happens. Trying to remember it later is worse.','Search your name every few months.','Write about the thing people keep asking you about.'],src:[['Aggarwal et al. GEO: Generative engine optimization. 2023','https://arxiv.org/abs/2311.09735']]},
+{id:'roof',c:'#ffd0a0',place:'Rooftop',t:'Choose the right tool',
+lead:'Step back and look at the whole view. Here is which tool fits which job, and when to put all of them away.',
+steps:[['Name the job','Studying, writing, searching and reading each have a good fit.'],['Check what is allowed','Your hospital’s policy comes before anyone’s tool list.'],['Start free','Pay for one tool when you keep hitting its limits.'],['Verify what matters','If you would stake your name on it, find the original source.']],
+prompts:[{n:'Plan my setup',f:[SPEC,F('job','What eats your time','Reading papers and writing up cases'),F('have','Tools you already use','ChatGPT, free version'),F('rule','Your hospital’s AI rules','No patient information in outside tools')],
+x:`Help me set up a simple AI routine for my residency in {spec}.
+
+What takes up my time: {job}
+What I use now: {have}
+Rules I have to follow: {rule}
+
+Suggest one workflow to start this week, using what I already have if it is good enough. Give me the steps, how long it should take, and what I still need to check myself. Tell me what you would leave to a human.`},{n:'Check an answer',f:[F('cl','Claim to check','',{big:1,ph:'Paste something an AI told you'})],
+x:`An AI told me this:
+
+{cl}
+
+Break it into separate claims. For each one, search for a primary source and give me the link. Sort them into supported, disputed, and could not find support.
+
+If you cannot search, say so and tell me where I should look.`}],
+xt:'The job and the tool',x:`<div class="tw"><table class="stack"><thead><tr><th>What you are doing</th><th>Good place to start</th></tr></thead><tbody>${[['Studying a chapter','Gemini, ChatGPT or Claude in tutor mode'],['Building a board review library','Gemini Notebook'],['Learning on the drive','Gemini Notebook, Audio Overview'],['Sorting a stack of papers','Claude'],['Critiquing your own writing','Claude'],['Finding a source fast','Perplexity, then PubMed'],['Restructuring notes, case prep, IRB drafts, coding practice','Any of the main chat tools']].map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</tbody></table></div><p>Treat these as starting points. Features change every few months, so try your own material before you decide.</p><h2>What stays with you</h2><div class="tri"><div style="background:var(--c)"><h3>At the bedside</h3><p>The exam, the pulse you felt twice, the look on a patient’s face.</p></div><div style="background:var(--c)"><h3>Under pressure</h3><p>Judgment when things change, and the hands you train every day.</p></div><div style="background:var(--c)"><h3>With each other</h3><p>Trust, mentorship, and saying “I don’t know” out loud.</p></div></div>`,
+watch:['<b>Confident and wrong.</b> A polished answer and a made-up answer look exactly the same.','<b>Paying for everything.</b> One subscription you use beats four you forget.','<b>Handing over the thinking.</b> Struggle with it first, then ask.'],
+tips:['Ask the same question in two tools. Where they disagree is where you read.','Save the prompts that work in one note on your phone.','Teach one of these to a co-resident this week.'],src:[S.llm,S.gn]}
+];
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const KEY='night-rounds';let st={done:[],last:'clinic'};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.done))st={done:j.done.filter(x=>ROOMS.some(r=>r.id===x)),last:ROOMS.some(r=>r.id===j.last)?j.last:'clinic',spec:typeof j.spec==='string'?j.spec.slice(0,60):''}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const by=id=>ROOMS.find(r=>r.id===id),N=ROOMS.length;
+const nextRoom=id=>{const i=ROOMS.findIndex(r=>r.id===id);for(let k=1;k<=N;k++){const r=ROOMS[(i+k)%N];if(!st.done.includes(r.id))return r}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HOME=document.title;
+
+$('#rooms').innerHTML=ROOMS.filter(r=>r.id!=='roof').map(r=>`<a class="room${r.wide?' wide':''}" id="r-${r.id}" href="#${r.id}" style="grid-area:${r.at}">${ART[r.id]}<b>${r.place}</b><span>${r.t}</span></a>`).join('');
+$('#r-roof').innerHTML=ART.roof+`<b>Rooftop</b><span>${by('roof').t}</span>`;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('.stars').innerHTML=Array.from({length:90},()=>`<circle cx="${(rnd()*100).toFixed(1)}%" cy="${(rnd()*62).toFixed(1)}%" r="${(rnd()*1.3+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+let sky='';for(const [f,b,h] of [['#1b5468',150,120],['#123c52',90,100]]){let x=-10,d=`M-10 400`;while(x<1610){const w=40+rnd()*70,y=400-b-rnd()*h;d+=`L${x|0} ${y|0}L${(x+w)|0} ${y|0}`;for(let i=0;i<4;i++)if(rnd()>.55)sky+='';x+=w}sky+=`<path d="${d}L1620 400z" fill="${f}"/>`}
+for(let i=0;i<46;i++)sky+=`<rect x="${(rnd()*1580)|0}" y="${(300+rnd()*70)|0}" width="6" height="9" fill="#ffe08a" opacity=".75"/>`;
+$('.city').innerHTML=sky;
+
+function map(){
+ const n=st.done.length;document.documentElement.style.setProperty('--p',n/N);
+ for(const r of ROOMS){const e=$('#r-'+r.id),on=st.done.includes(r.id);e.classList.toggle('lit',on);e.classList.toggle('here',st.last===r.id);e.setAttribute('aria-label',`${r.place}: ${r.t}${on?'. Finished, light on':''}`)}
+ $('.meter').innerHTML=ROOMS.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+ $('#count').textContent=n===0?'All ten rooms are dark. Finish a lesson to switch one on.':n===N?'All ten rooms are lit.':`${n} of ${N} rooms lit.`;
+ const nx=n===0?ROOMS[0]:n===N?null:st.done.includes(st.last)?nextRoom(st.last):by(st.last);
+ const g=$('#go');g.hidden=!nx;if(nx){g.href='#'+nx.id;g.textContent=n===0&&nx===ROOMS[0]?'Start in the clinic':`Go to the ${nx.place.toLowerCase()}`}
+ $('.reset').hidden=!n;$('.win').hidden=n<N;lift(st.last);
+}
+function lift(id){const e=$('#r-'+id),car=$('.car');if(!e)return;const y=id==='roof'?0:e.offsetTop+e.offsetHeight-car.offsetHeight-car.parentNode.offsetTop;car.style.transform=`translateY(${Math.max(0,y)}px)`}
+for(const e of $$('.room')){const f=()=>lift(e.id.slice(2));e.addEventListener('pointerenter',f);e.addEventListener('focus',f)}
+addEventListener('resize',()=>lift(st.last));
+$('.reset').onclick=()=>{st={done:[],last:'clinic',spec:st.spec};save();map()};
+
+function lesson(r){
+ const on=st.done.includes(r.id),L=$('#lesson');L.style.setProperty('--c',r.c);
+ const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+ L.innerHTML=`<div class="band hero"><div class="in"><nav class="top"><a href="#building">Back to the building</a><span>${r.place}</span></nav>
+ <div class="g"><div class="t"><h1 tabindex="-1">${r.t}</h1><p>${r.lead}</p><div class="acts"><a class="btn" id="jump" href="#${r.id}">Build a prompt</a></div></div><div class="art here${on?' lit':''}${r.id==='roof'?' sky10':''}">${ART[r.id]}</div></div></div></div>
+ <section class="band white"><div class="in"><h2>How it works</h2><ol class="steps">${r.steps.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></div></section>
+ <section class="band" id="pb"><div class="in"><h2>Build your prompt</h2><div class="tabs" ${r.prompts.length<2?'hidden':''}>${r.prompts.map((q,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${q.n}</button>`).join('')}</div><div class="board"></div></div></section>
+ <section class="band white"><div class="in"><h2>${r.xt}</h2><div class="x">${r.x}</div></div></section>
+ <section class="band"><div class="in two"><div><h2>Watch out for</h2><ul>${li(r.watch)}</ul></div><div><h2>Worth trying</h2><ul>${li(r.tips)}</ul></div></div></section>
+ <section class="band sw${on?' on':''}"><div class="in"><button class="plate" type="button" role="switch" aria-checked="${on}" aria-label="Light switch for this room"><i></i></button><div class="t" aria-live="polite"></div></div></section>
+ <section class="band white src"><div class="in"><h3>Sources</h3><ul>${r.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div></section>`;
+ $('#jump').onclick=e=>{e.preventDefault();$('#pb').scrollIntoView({behavior:calm?'auto':'smooth'})};
+ for(const b of $$('.tabs button'))b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));board(r,+b.dataset.i)};
+ board(r,0);
+ $('.plate').onclick=()=>{const was=st.done.includes(r.id);st.done=was?st.done.filter(x=>x!==r.id):[...st.done,r.id];save();thunk(!was);$('.plate').setAttribute('aria-checked',!was);$('.sw').classList.toggle('on',!was);$('.art',L).classList.toggle('lit',!was);after(r)};
+ after(r);
+}
+function after(r){
+ const on=st.done.includes(r.id),n=st.done.length,nx=nextRoom(r.id),t=$('.sw .t');
+ t.innerHTML=on?`<h2>${n===N?'That was the last one':'Light’s on'}</h2><p>${n===N?'Head back out and look at the sky.':`${n} of ${N} rooms lit.`}</p><div class="acts">${nx?`<a class="btn" href="#${nx.id}">Next: ${nx.t}</a>`:''}<a class="btn ${nx?'alt':''}" href="#building">See the building</a></div>`:`<h2>Done here? Get the light.</h2><p>Flip the switch to mark this room finished. Your progress stays on this device.</p>`;
+}
+function board(r,i){
+ const q=r.prompts[i],B=$('.board'),v={};q.f.forEach(f=>v[f.k]=f.opt?f.ex:f.k==='spec'?st.spec||'':'');
+ B.innerHTML=`<form>${q.f.map(f=>{const id=`f-${r.id}-${i}-${f.k}`;return `<label for="${id}">${f.l}${f.opt?`<select id="${id}" data-k="${f.k}">${f.opt.map(o=>`<option${o===f.ex?' selected':''}>${o}</option>`).join('')}</select>`:f.big?`<textarea id="${id}" data-k="${f.k}" placeholder="${f.ph||f.ex}"></textarea>`:`<input id="${id}" data-k="${f.k}" autocomplete="off" placeholder="${f.ph||f.ex}"${f.list?' list="specs" maxlength="60"':''}>`}</label>`}).join('')}
+ <div class="acts"><button class="btn alt" type="button" id="ex">Fill in an example</button></div><p class="small">${q.f.some(f=>f.k==='spec')?'Your specialty is remembered on this device. The rest is':'What you type is'} never saved or sent.${r.phi?' Keep patient identifiers out of it anyway.':''}</p></form>
+ <div class="paper"><div class="out" id="out"></div><p class="warn" role="status" hidden></p><button class="btn" type="button" id="copy">Copy prompt</button></div>`;
+ const out=$('#out'),warn=$('.warn'),copy=$('#copy');
+ const sp=B.querySelector('[data-k=spec]');if(sp)sp.value=v.spec;
+ const draw=()=>{out.replaceChildren(...q.x.split(/(\{\w+\})/).map(s=>{const m=s.match(/^\{(\w+)\}$/);if(!m)return document.createTextNode(s);const f=q.f.find(x=>x.k===m[1]),e=document.createElement(v[f.k]?'mark':'i');e.textContent=v[f.k]||`[${f.l[0].toLowerCase()+f.l.slice(1)}]`;return e}));
+  const all=q.f.filter(f=>!f.opt).map(f=>v[f.k]).join('\n');let w='';if(r.phi){if(/\b\d{1,2}[\/-]\d{1,2}([\/-]\d{2,4})?\b|\b(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b/i.test(all))w='That looks like a date. Take it out if it belongs to a patient.';else if(/\bmrn\b|\bdob\b|\b\d{6,}\b|\d{3}[-. ]\d{3,4}[-. ]\d{4}|\S+@\S+\.\w+/i.test(all))w='That looks like an identifier. Take it out before you copy.';else if(/\b(mr|mrs|ms)\.? [A-Z]/.test(all))w='That looks like a name. Take it out if it belongs to a patient.'}
+  warn.textContent=w;warn.hidden=!w;copy.textContent='Copy prompt'};
+ B.querySelector('form').onsubmit=e=>e.preventDefault();
+ B.querySelector('form').oninput=e=>{const k=e.target.dataset.k;v[k]=e.target.value.trim();if(k==='spec'){st.spec=v[k];save()}draw()};
+ $('#ex').onclick=()=>{q.f.forEach(f=>{if(!f.ex||(f.k==='spec'&&v.spec))return;const e=B.querySelector(`[data-k="${f.k}"]`);e.value=f.ex;v[f.k]=f.ex});draw()};
+ copy.onclick=async()=>{const t=out.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const s=getSelection(),g=document.createRange();g.selectNodeContents(out);s.removeAllRanges();s.addRange(g);try{ok=document.execCommand('copy')}catch{}}copy.textContent=ok?'Copied. Paste it into your AI tool':'Selected. Press copy on your keyboard'};
+ draw();
+}
+let ac;function thunk(up){try{ac??=new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;for(const [f,d,g] of [[up?210:150,0,.35],[up?1500:1100,.004,.09]]){const o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*.45,t+d+.06);a.gain.setValueAtTime(g,t+d);a.gain.exponentialRampToValueAtTime(.001,t+d+.08);o.connect(a).connect(ac.destination);o.start(t+d);o.stop(t+d+.09)}}catch{}}
+
+let cur=null;
+function show(id){const r=by(id);$('#map').hidden=!!r;$('#lesson').hidden=!r;
+ if(r){st.last=r.id;save();lesson(r);document.title=r.t;scrollTo(0,0)}else{document.title=HOME;map();if(cur){const e=$('#r-'+st.last);e.scrollIntoView({block:'center'})}}cur=r?r.id:null}
+async function route(){
+ const id=location.hash.slice(1),r=by(id);if((r?r.id:null)===cur&&(cur||$('#lesson').innerHTML===''&&booted))return;
+ const from=cur;
+ if(!document.startViewTransition||calm||!booted){show(id);booted=true;if(r&&from!==null)$('h1',$('#lesson')).focus({preventScroll:true});return}
+ const a=from?$('#lesson .art'):r&&$('#r-'+id+' svg');if(a)a.style.viewTransitionName='room';
+ const back=from&&!r;
+ const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName='';show(id);const b=r?$('#lesson .art'):back?$('#r-'+from+' svg'):null;if(b&&!(from&&r))b.style.viewTransitionName='room';if(from&&r&&a)a.style.viewTransitionName=''});
+ try{await t.finished}catch{}$$('[style*=view-transition-name]').forEach(e=>e.style.viewTransitionName='');
+ if(r)$('h1',$('#lesson')).focus({preventScroll:true});else $('#r-'+st.last).focus({preventScroll:true});
+}
+let booted=false;addEventListener('hashchange',route);route();if(document.fonts)document.fonts.ready.then(()=>lift(st.last));
+}
+</script></body></html>

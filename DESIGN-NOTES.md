@@ -494,3 +494,21 @@ page has no relative asset paths. The article text is unchanged.
 Final setup, same day: Peter wants the address to stay `/oppenheimers` with no `.html`. The article is
 `oppenheimers/index.html`; `oppenheimers.html` in the main folder only forwards to it, because that
 address was live briefly. Keep both. Card, canonical and `og:url` use `/oppenheimers`.
+
+## Night Rounds added, homepage tool 02 (2026-12-24)
+
+Peter supplied `night-rounds.zip` (`index.html` and `share.png`): ten interactive lessons on using AI
+in residency. It lives at `night-rounds/index.html` and opens at `/night-rounds` (same folder approach
+as `/oppenheimers`, no Vercel config). Keep `share.png` beside it; it is the link-preview image.
+
+- `tools.js`: Night Rounds replaces The Fellowship Map as the second tool, so it fills the 02 / 04
+  panel and tile 02 in the hero. The map keeps its own homepage section, menu link and footer link.
+- `index.html`: matching no-JavaScript fallback, ticker, meta description; `tools.js?v=20261224a`.
+- Footer "Tools" list on the five portal pages now includes Night Rounds.
+- Catalogued in `infographics.js` under `ai-tutorials`. Left out of the homepage tutorial grid with
+  `data-exclude`, like the Board Study System, because it already has a panel there.
+- Only change inside the page: the masthead "The Guidewire" now links to the site's homepage instead
+  of Substack. Substack is still linked in the page's footer.
+- Images rendered from the page itself with six rooms lit: `assets/images/tools/night-rounds.webp`
+  (panel), `Sole Intelligence Images/night-rounds.png` (cover), `assets/thumbnails/night-rounds.webp`.
+- `about.html` loads `infographics.js?v=20261224a`.
